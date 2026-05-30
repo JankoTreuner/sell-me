@@ -27,6 +27,28 @@ make backend-run
 
 `make backend-run` starts the Django development server on `http://127.0.0.1:8000/`. Keep that terminal running while you use the app.
 
+### Backend in Docker
+
+```bash
+cp apps/backend/.env.example apps/backend/.env
+make backend-docker-build
+make backend-docker-run
+```
+
+This builds the backend image from `apps/backend/Dockerfile` and starts Django on `http://127.0.0.1:8000/` through `compose.yaml`. The container runs migrations on startup and stores the SQLite database plus uploaded photos in a persistent Docker volume.
+
+If you change Python dependencies, rebuild with:
+
+```bash
+make backend-docker-build
+```
+
+Stop the container with:
+
+```bash
+make backend-docker-down
+```
+
 If you need the backend reachable from other devices on your network, use:
 
 ```bash
@@ -69,7 +91,7 @@ By default the mobile app targets `http://127.0.0.1:8000/api`.
 
 When running the Expo app on **iOS Simulator** with the backend hosted locally on the same machine:
 
-1. Start the backend with `make backend-run`.
+1. Start the backend with either `make backend-run` or `make backend-docker-run`.
 2. In another terminal, start Expo with `npm run mobile:start`.
 3. Press `i` in the Expo terminal, or run `npm run mobile:ios`.
 4. Leave `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` set to `http://127.0.0.1:8000/api`.
@@ -77,7 +99,7 @@ When running the Expo app on **iOS Simulator** with the backend hosted locally o
 
 When running the Expo app on a **physical iOS device**, use a **stable HTTPS tunnel** as the default pattern:
 
-1. Start the backend with `make backend-run`.
+1. Start the backend with `make backend-run` or `make backend-docker-run`.
 2. Start a tunnel to the local backend, for example with ngrok:
 
    ```bash
@@ -101,9 +123,10 @@ If you also expose a browser-based client from a non-local origin, add that clie
 
 If you do not want to use a tunnel and your phone is on the same Wi-Fi network, use the **LAN fallback** instead:
 
-1. Start the backend with `make backend-run-lan`.
-2. Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to `http://<your-lan-ip>:8000/api`.
-3. Restart the backend and Expo.
+1. If you run the backend directly, start it with `make backend-run-lan`.
+2. If you run the backend in Docker, keep `make backend-docker-run` running and use the host machine's LAN IP.
+3. Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to `http://<your-lan-ip>:8000/api`.
+4. Restart Expo after changing `.env`.
 
 ## Inventory item fields
 
@@ -136,6 +159,9 @@ make backend-install
 make backend-migrate
 make backend-run
 make backend-run-lan
+make backend-docker-build
+make backend-docker-run
+make backend-docker-down
 npm run mobile:start
 npm run mobile:android
 npm run mobile:ios

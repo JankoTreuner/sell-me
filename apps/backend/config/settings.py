@@ -29,6 +29,13 @@ def env_int(name: str, default: int) -> int:
     return int(value)
 
 
+def env_path(name: str, default: Path) -> Path:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return Path(value)
+
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 ALLOWED_HOSTS = ["*"] if DEBUG else env_list("DJANGO_ALLOWED_HOSTS", ["127.0.0.1", "localhost"])
@@ -95,7 +102,7 @@ WSGI_APPLICATION = 'config.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': env_path("DJANGO_SQLITE_PATH", BASE_DIR / 'db.sqlite3'),
     }
 }
 
@@ -135,9 +142,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
-STATIC_ROOT = BASE_DIR / "staticfiles"
+STATIC_ROOT = env_path("DJANGO_STATIC_ROOT", BASE_DIR / "staticfiles")
 MEDIA_URL = "media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = env_path("DJANGO_MEDIA_ROOT", BASE_DIR / "media")
 
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": [

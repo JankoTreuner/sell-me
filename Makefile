@@ -1,4 +1,4 @@
-.PHONY: backend-install backend-migrate backend-run backend-run-lan mobile-install bootstrap
+.PHONY: backend-install backend-migrate backend-run backend-run-lan backend-docker-build backend-docker-run backend-docker-down mobile-install bootstrap
 
 BACKEND_DIR := apps/backend
 BACKEND_VENV := $(BACKEND_DIR)/.venv
@@ -17,6 +17,15 @@ backend-run: backend-install
 
 backend-run-lan: backend-install
 	cd $(BACKEND_DIR) && set -a && if [ -f .env ]; then . ./.env; fi; set +a && .venv/bin/python manage.py runserver 0.0.0.0:8000
+
+backend-docker-build:
+	docker compose build backend
+
+backend-docker-run:
+	docker compose up backend
+
+backend-docker-down:
+	docker compose down
 
 mobile-install:
 	npm install
