@@ -10,13 +10,13 @@ backend-install:
 	$(BACKEND_PIP) install -r $(BACKEND_DIR)/requirements.txt
 
 backend-migrate: backend-install
-	cd $(BACKEND_DIR) && .venv/bin/python manage.py migrate
+	cd $(BACKEND_DIR) && set -a && if [ -f .env ]; then . ./.env; fi; set +a && .venv/bin/python manage.py migrate
 
 backend-run: backend-install
-	cd $(BACKEND_DIR) && .venv/bin/python manage.py runserver
+	cd $(BACKEND_DIR) && set -a && if [ -f .env ]; then . ./.env; fi; set +a && .venv/bin/python manage.py runserver
 
 backend-run-lan: backend-install
-	cd $(BACKEND_DIR) && .venv/bin/python manage.py runserver 0.0.0.0:8000
+	cd $(BACKEND_DIR) && set -a && if [ -f .env ]; then . ./.env; fi; set +a && .venv/bin/python manage.py runserver 0.0.0.0:8000
 
 mobile-install:
 	npm install
