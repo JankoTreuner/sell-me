@@ -60,7 +60,7 @@ When running the Expo app on **iOS Simulator** with the backend hosted locally o
 2. In another terminal, start Expo with `npm run mobile:start`.
 3. Press `i` in the Expo terminal, or run `npm run mobile:ios`.
 4. Leave `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` set to `http://127.0.0.1:8000/api`.
-5. Use the **Create item** tab to add an item, then switch to **List items** to see saved inventory entries.
+5. Use the iOS-style bottom tabs to open **Create item**, then switch to **Items** to see saved inventory entries.
 
 When running the Expo app on a **physical iOS device**, use a **stable HTTPS tunnel** as the default pattern:
 
@@ -80,7 +80,7 @@ When running the Expo app on a **physical iOS device**, use a **stable HTTPS tun
 
 5. Restart the backend and Expo after changing `.env`.
 6. Start Expo with `npm run mobile:start`, then open the app on the device.
-7. Use the **Create item** tab to capture or choose a photo, save the item, and review it in **List items**.
+7. Use the iOS-style bottom tabs to open **Create item**, save the item, and review it in **Items**.
 
 Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
 

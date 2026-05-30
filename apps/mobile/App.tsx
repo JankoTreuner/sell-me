@@ -1,7 +1,10 @@
+import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import type { ImagePickerAsset } from 'expo-image-picker';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { NavigationContainer, useNavigationContainerRef } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   ActivityIndicator,
   FlatList,
@@ -22,8 +25,11 @@ import {
   STORAGE_LOCATIONS_URL,
 } from './src/config/api';
 
-type Screen = 'create' | 'list';
 type Condition = '' | 'new' | 'good' | 'fair' | 'poor';
+type RootTabParamList = {
+  Items: undefined;
+  Create: undefined;
+};
 
 type StatusState = {
   state: 'idle' | 'loading' | 'success' | 'error';
@@ -106,8 +112,10 @@ function getAssetName(asset: ImagePickerAsset) {
   return uriParts[uriParts.length - 1] || `item-photo-${Date.now()}.jpg`;
 }
 
+const Tab = createBottomTabNavigator<RootTabParamList>();
+
 export default function App() {
-  const [activeScreen, setActiveScreen] = useState<Screen>('list');
+  const navigationRef = useNavigationContainerRef<RootTabParamList>();
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [itemsStatus, setItemsStatus] = useState<StatusState>({
     state: 'idle',
@@ -311,7 +319,9 @@ export default function App() {
         state: 'success',
         message: 'Item saved successfully.',
       });
-      setActiveScreen('list');
+      if (navigationRef.isReady()) {
+        navigationRef.navigate('Items');
+      }
       await Promise.all([loadItems(), loadCategories(), loadStorageLocations()]);
     } catch (error) {
       setSubmitStatus({
@@ -384,42 +394,20 @@ export default function App() {
     setIsAddingStorageLocation(false);
   };
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.headerCard}>
-        <Text style={styles.title}>sell-me</Text>
-        <Text style={styles.subtitle}>Inventarise items and browse what is already stored.</Text>
-        <Text style={styles.apiLabel}>Configured API</Text>
-        <Text style={styles.apiValue}>{API_BASE_URL}</Text>
-        <View style={styles.tabRow}>
-          {([
-            ['list', 'List items'],
-            ['create', 'Create item'],
-          ] as const).map(([screen, label]) => (
-            <Pressable
-              key={screen}
-              onPress={() => setActiveScreen(screen)}
-              style={[
-                styles.tabButton,
-                activeScreen === screen ? styles.tabButtonActive : null,
-              ]}
-            >
-              <Text
-                style={[
-                  styles.tabButtonText,
-                  activeScreen === screen ? styles.tabButtonTextActive : null,
-                ]}
-              >
-                {label}
-              </Text>
-            </Pressable>
-          ))}
-        </View>
-      </View>
+  const renderHeaderCard = () => (
+    <View style={styles.headerCard}>
+      <Text style={styles.title}>sell-me</Text>
+      <Text style={styles.subtitle}>Inventarise items and browse what is already stored.</Text>
+      <Text style={styles.apiLabel}>Configured API</Text>
+      <Text style={styles.apiValue}>{API_BASE_URL}</Text>
+    </View>
+  );
 
-      {activeScreen === 'create' ? (
-        <ScrollView contentContainerStyle={styles.scrollContent}>
-          <View style={styles.card}>
+  const renderCreateScreen = () => (
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        {renderHeaderCard()}
+        <View style={styles.card}>
             <Text style={styles.sectionTitle}>Item photo</Text>
             {selectedAsset ? (
               <Image source={{ uri: selectedAsset.uri }} style={styles.previewImage} />
@@ -672,20 +660,30 @@ export default function App() {
             </View>
           </View>
         </ScrollView>
-      ) : (
-        <FlatList
-          data={items}
-          keyExtractor={(item) => String(item.id)}
-          renderItem={renderItem}
-          onRefresh={() => void loadItems()}
-          refreshing={itemsStatus.state === 'loading'}
-          contentContainerStyle={styles.listContent}
-          ListHeaderComponent={
+      </SafeAreaView>
+  );
+
+  const renderListScreen = () => (
+    <SafeAreaView style={styles.container}>
+      <FlatList
+        data={items}
+        keyExtractor={(item) => String(item.id)}
+        renderItem={renderItem}
+        onRefresh={() => void loadItems()}
+        refreshing={itemsStatus.state === 'loading'}
+        contentContainerStyle={styles.listContent}
+        ListHeaderComponent={
+          <>
+            {renderHeaderCard()}
             <View style={styles.card}>
               <View style={styles.listHeader}>
                 <Text style={styles.sectionTitle}>Inventorised items</Text>
                 <Pressable
-                  onPress={() => setActiveScreen('create')}
+                  onPress={() => {
+                    if (navigationRef.isReady()) {
+                      navigationRef.navigate('Create');
+                    }
+                  }}
                   style={styles.inlinePrimaryButton}
                 >
                   <Text style={styles.inlinePrimaryButtonText}>Add item</Text>
@@ -704,21 +702,53 @@ export default function App() {
                 </Text>
               </View>
             </View>
-          }
-          ListEmptyComponent={
-            itemsStatus.state === 'loading' ? null : (
-              <View style={styles.emptyState}>
-                <Text style={styles.emptyStateTitle}>No items yet</Text>
-                <Text style={styles.emptyStateText}>
-                  Create the first item to start building the inventory.
-                </Text>
-              </View>
-            )
-          }
-        />
-      )}
-      <StatusBar style="auto" />
+          </>
+        }
+        ListEmptyComponent={
+          itemsStatus.state === 'loading' ? null : (
+            <View style={styles.emptyState}>
+              <Text style={styles.emptyStateTitle}>No items yet</Text>
+              <Text style={styles.emptyStateText}>
+                Create the first item to start building the inventory.
+              </Text>
+            </View>
+          )
+        }
+      />
     </SafeAreaView>
+  );
+
+  return (
+    <NavigationContainer ref={navigationRef}>
+      <Tab.Navigator
+        initialRouteName="Items"
+        screenOptions={({ route }) => ({
+          headerShown: false,
+          tabBarActiveTintColor: '#2563eb',
+          tabBarInactiveTintColor: '#64748b',
+          tabBarIcon: ({ color, size, focused }) => {
+            const iconName =
+              route.name === 'Items'
+                ? focused
+                  ? 'list'
+                  : 'list-outline'
+                : focused
+                  ? 'add-circle'
+                  : 'add-circle-outline';
+
+            return <Ionicons name={iconName} size={size} color={color} />;
+          },
+        })}
+      >
+        <Tab.Screen name="Items" options={{ title: 'Items' }}>
+          {renderListScreen}
+        </Tab.Screen>
+        <Tab.Screen name="Create" options={{ title: 'Create item' }}>
+          {renderCreateScreen}
+        </Tab.Screen>
+      </Tab.Navigator>
+      <StatusBar style="auto" />
+    </NavigationContainer>
   );
 }
 
@@ -782,31 +812,6 @@ const styles = StyleSheet.create({
   apiValue: {
     fontSize: 15,
     color: '#0f172a',
-  },
-  tabRow: {
-    flexDirection: 'row',
-    gap: 12,
-  },
-  tabButton: {
-    flex: 1,
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: '#cbd5e1',
-    paddingVertical: 12,
-    alignItems: 'center',
-    backgroundColor: '#ffffff',
-  },
-  tabButtonActive: {
-    borderColor: '#2563eb',
-    backgroundColor: '#dbeafe',
-  },
-  tabButtonText: {
-    color: '#334155',
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  tabButtonTextActive: {
-    color: '#1d4ed8',
   },
   sectionTitle: {
     fontSize: 20,
