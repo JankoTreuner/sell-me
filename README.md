@@ -101,11 +101,13 @@ Each item currently stores:
 - optional category, chosen like a tag from existing values or added via `+`
 - optional condition (`new`, `good`, `fair`, `poor`)
 - optional notes
-- optional storage information
+- optional storage information, chosen from existing values or added via `+`
 
 Only the photo is required when creating an item.
 
 Categories behave like tags in the mobile app: you can tap an existing category chip or add a new one via `+`.
+
+Storage information uses the same picker pattern: tap an existing location chip or add a new one via `+`.
 
 ## Useful commands
 

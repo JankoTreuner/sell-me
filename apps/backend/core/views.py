@@ -41,3 +41,18 @@ class CategoryListView(APIView):
             .distinct()
         )
         return Response(categories)
+
+
+class StorageLocationListView(APIView):
+    authentication_classes = []
+    permission_classes = []
+
+    def get(self, request):
+        storage_locations = list(
+            Item.objects.exclude(storage_location="")
+            .annotate(storage_location_lower=Lower("storage_location"))
+            .order_by("storage_location_lower", "storage_location")
+            .values_list("storage_location", flat=True)
+            .distinct()
+        )
+        return Response(storage_locations)

@@ -15,7 +15,12 @@ import {
   View,
 } from 'react-native';
 
-import { API_BASE_URL, CATEGORIES_URL, ITEMS_URL } from './src/config/api';
+import {
+  API_BASE_URL,
+  CATEGORIES_URL,
+  ITEMS_URL,
+  STORAGE_LOCATIONS_URL,
+} from './src/config/api';
 
 type Screen = 'create' | 'list';
 type Condition = '' | 'new' | 'good' | 'fair' | 'poor';
@@ -117,6 +122,9 @@ export default function App() {
   const [categories, setCategories] = useState<string[]>([]);
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [newCategoryDraft, setNewCategoryDraft] = useState('');
+  const [storageLocations, setStorageLocations] = useState<string[]>([]);
+  const [isAddingStorageLocation, setIsAddingStorageLocation] = useState(false);
+  const [newStorageLocationDraft, setNewStorageLocationDraft] = useState('');
 
   const loadItems = async () => {
     setItemsStatus({
@@ -157,6 +165,7 @@ export default function App() {
   useEffect(() => {
     void loadItems();
     void loadCategories();
+    void loadStorageLocations();
   }, []);
 
   const loadCategories = async () => {
@@ -171,6 +180,23 @@ export default function App() {
       setCategories(Array.isArray(payload) ? payload.filter((value): value is string => typeof value === 'string') : []);
     } catch {
       setCategories([]);
+    }
+  };
+
+  const loadStorageLocations = async () => {
+    try {
+      const response = await fetch(STORAGE_LOCATIONS_URL);
+      const payload = (await response.json()) as unknown;
+
+      if (!response.ok) {
+        throw new Error();
+      }
+
+      setStorageLocations(
+        Array.isArray(payload) ? payload.filter((value): value is string => typeof value === 'string') : [],
+      );
+    } catch {
+      setStorageLocations([]);
     }
   };
 
@@ -279,12 +305,14 @@ export default function App() {
       setSelectedAsset(null);
       setIsAddingCategory(false);
       setNewCategoryDraft('');
+      setIsAddingStorageLocation(false);
+      setNewStorageLocationDraft('');
       setSubmitStatus({
         state: 'success',
         message: 'Item saved successfully.',
       });
       setActiveScreen('list');
-      await Promise.all([loadItems(), loadCategories()]);
+      await Promise.all([loadItems(), loadCategories(), loadStorageLocations()]);
     } catch (error) {
       setSubmitStatus({
         state: 'error',
@@ -331,6 +359,29 @@ export default function App() {
     setForm((current) => ({ ...current, category: trimmedCategory }));
     setNewCategoryDraft('');
     setIsAddingCategory(false);
+  };
+
+  const normalizedSelectedStorageLocation = form.storageLocation.trim().toLowerCase();
+  const storageLocationOptions = [
+    ...storageLocations,
+    ...(form.storageLocation.trim() &&
+    !storageLocations.some(
+      (storageLocation) => storageLocation.toLowerCase() === normalizedSelectedStorageLocation,
+    )
+      ? [form.storageLocation.trim()]
+      : []),
+  ];
+
+  const addStorageLocationToForm = () => {
+    const trimmedStorageLocation = newStorageLocationDraft.trim();
+
+    if (!trimmedStorageLocation) {
+      return;
+    }
+
+    setForm((current) => ({ ...current, storageLocation: trimmedStorageLocation }));
+    setNewStorageLocationDraft('');
+    setIsAddingStorageLocation(false);
   };
 
   return (
@@ -506,14 +557,90 @@ export default function App() {
             </View>
 
             <Text style={styles.inputLabel}>Storage information</Text>
-            <TextInput
-              value={form.storageLocation}
-              onChangeText={(value) =>
-                setForm((current) => ({ ...current, storageLocation: value }))
-              }
-              placeholder="Basement shelf B3"
-              style={styles.input}
-            />
+            <View style={styles.conditionRow}>
+              <Pressable
+                onPress={() => {
+                  setForm((current) => ({ ...current, storageLocation: '' }));
+                  setIsAddingStorageLocation(false);
+                  setNewStorageLocationDraft('');
+                }}
+                style={[
+                  styles.conditionChip,
+                  !form.storageLocation ? styles.conditionChipActive : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.conditionChipText,
+                    !form.storageLocation ? styles.conditionChipTextActive : null,
+                  ]}
+                >
+                  Not set
+                </Text>
+              </Pressable>
+              {storageLocationOptions.map((storageLocation) => {
+                const isSelected =
+                  normalizedSelectedStorageLocation === storageLocation.toLowerCase();
+
+                return (
+                  <Pressable
+                    key={storageLocation}
+                    onPress={() => {
+                      setForm((current) => ({ ...current, storageLocation }));
+                      setIsAddingStorageLocation(false);
+                      setNewStorageLocationDraft('');
+                    }}
+                    style={[
+                      styles.conditionChip,
+                      isSelected ? styles.conditionChipActive : null,
+                    ]}
+                  >
+                    <Text
+                      style={[
+                        styles.conditionChipText,
+                        isSelected ? styles.conditionChipTextActive : null,
+                      ]}
+                    >
+                      {storageLocation}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+              <Pressable
+                onPress={() => setIsAddingStorageLocation((current) => !current)}
+                style={[
+                  styles.conditionChip,
+                  isAddingStorageLocation ? styles.conditionChipActive : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.conditionChipText,
+                    isAddingStorageLocation ? styles.conditionChipTextActive : null,
+                  ]}
+                >
+                  +
+                </Text>
+              </Pressable>
+            </View>
+            {isAddingStorageLocation ? (
+              <View style={styles.addCategoryRow}>
+                <TextInput
+                  value={newStorageLocationDraft}
+                  onChangeText={setNewStorageLocationDraft}
+                  placeholder="Add storage information"
+                  style={[styles.input, styles.addCategoryInput]}
+                  onSubmitEditing={addStorageLocationToForm}
+                  returnKeyType="done"
+                />
+                <Pressable style={styles.inlinePrimaryButton} onPress={addStorageLocationToForm}>
+                  <Text style={styles.inlinePrimaryButtonText}>Add</Text>
+                </Pressable>
+              </View>
+            ) : null}
+            {storageLocations.length === 0 ? (
+              <Text style={styles.fieldHint}>No saved storage locations yet.</Text>
+            ) : null}
 
             <Text style={styles.inputLabel}>Notes</Text>
             <TextInput

@@ -63,6 +63,33 @@ class ItemApiTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertJSONEqual(response.content, ["Camping", "Sports"])
 
+    def test_storage_location_list_returns_existing_non_empty_values(self):
+        Item.objects.create(
+            name="Tent",
+            storage_location="Garage shelf 2",
+            photo=make_test_image("tent-storage.jpg"),
+        )
+        Item.objects.create(
+            name="Helmet",
+            storage_location="Basement locker",
+            photo=make_test_image("helmet-storage.jpg"),
+        )
+        Item.objects.create(
+            name="Lantern",
+            storage_location="Garage shelf 2",
+            photo=make_test_image("lantern-storage.jpg"),
+        )
+        Item.objects.create(
+            name="Mystery box",
+            storage_location="",
+            photo=make_test_image("box-storage.jpg"),
+        )
+
+        response = self.client.get("/api/storage-locations/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertJSONEqual(response.content, ["Basement locker", "Garage shelf 2"])
+
     def test_item_list_returns_created_items(self):
         item = Item.objects.create(
             name="Tent",
