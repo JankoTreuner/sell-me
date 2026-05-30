@@ -20,8 +20,11 @@ import {
 
 import {
   API_BASE_URL,
+  BRANDS_URL,
   CATEGORIES_URL,
+  COLORS_URL,
   ITEMS_URL,
+  SIZES_URL,
   STORAGE_LOCATIONS_URL,
 } from './src/config/api';
 
@@ -138,6 +141,15 @@ export default function App() {
   });
   const [form, setForm] = useState<ItemFormState>(initialFormState);
   const [selectedAsset, setSelectedAsset] = useState<ImagePickerAsset | null>(null);
+  const [brands, setBrands] = useState<string[]>([]);
+  const [isAddingBrand, setIsAddingBrand] = useState(false);
+  const [newBrandDraft, setNewBrandDraft] = useState('');
+  const [colors, setColors] = useState<string[]>([]);
+  const [isAddingColor, setIsAddingColor] = useState(false);
+  const [newColorDraft, setNewColorDraft] = useState('');
+  const [sizes, setSizes] = useState<string[]>([]);
+  const [isAddingSize, setIsAddingSize] = useState(false);
+  const [newSizeDraft, setNewSizeDraft] = useState('');
   const [categories, setCategories] = useState<string[]>([]);
   const [isAddingCategory, setIsAddingCategory] = useState(false);
   const [newCategoryDraft, setNewCategoryDraft] = useState('');
@@ -183,40 +195,46 @@ export default function App() {
 
   useEffect(() => {
     void loadItems();
+    void loadBrands();
     void loadCategories();
+    void loadColors();
+    void loadSizes();
     void loadStorageLocations();
   }, []);
 
-  const loadCategories = async () => {
+  const loadOptionValues = async (url: string, setter: (values: string[]) => void) => {
     try {
-      const response = await fetch(CATEGORIES_URL);
+      const response = await fetch(url);
       const payload = (await response.json()) as unknown;
 
       if (!response.ok) {
         throw new Error();
       }
 
-      setCategories(Array.isArray(payload) ? payload.filter((value): value is string => typeof value === 'string') : []);
+      setter(Array.isArray(payload) ? payload.filter((value): value is string => typeof value === 'string') : []);
     } catch {
-      setCategories([]);
+      setter([]);
     }
   };
 
+  const loadBrands = async () => {
+    await loadOptionValues(BRANDS_URL, setBrands);
+  };
+
+  const loadCategories = async () => {
+    await loadOptionValues(CATEGORIES_URL, setCategories);
+  };
+
+  const loadColors = async () => {
+    await loadOptionValues(COLORS_URL, setColors);
+  };
+
+  const loadSizes = async () => {
+    await loadOptionValues(SIZES_URL, setSizes);
+  };
+
   const loadStorageLocations = async () => {
-    try {
-      const response = await fetch(STORAGE_LOCATIONS_URL);
-      const payload = (await response.json()) as unknown;
-
-      if (!response.ok) {
-        throw new Error();
-      }
-
-      setStorageLocations(
-        Array.isArray(payload) ? payload.filter((value): value is string => typeof value === 'string') : [],
-      );
-    } catch {
-      setStorageLocations([]);
-    }
+    await loadOptionValues(STORAGE_LOCATIONS_URL, setStorageLocations);
   };
 
   const pickImage = async (source: 'camera' | 'library') => {
@@ -337,8 +355,14 @@ export default function App() {
 
       setForm(initialFormState);
       setSelectedAsset(null);
+      setIsAddingBrand(false);
+      setNewBrandDraft('');
       setIsAddingCategory(false);
       setNewCategoryDraft('');
+      setIsAddingColor(false);
+      setNewColorDraft('');
+      setIsAddingSize(false);
+      setNewSizeDraft('');
       setIsAddingStorageLocation(false);
       setNewStorageLocationDraft('');
       setSubmitStatus({
@@ -348,7 +372,14 @@ export default function App() {
       if (navigationRef.isReady()) {
         navigationRef.navigate('Items');
       }
-      await Promise.all([loadItems(), loadCategories(), loadStorageLocations()]);
+      await Promise.all([
+        loadItems(),
+        loadBrands(),
+        loadCategories(),
+        loadColors(),
+        loadSizes(),
+        loadStorageLocations(),
+      ]);
     } catch (error) {
       setSubmitStatus({
         state: 'error',
@@ -382,48 +413,147 @@ export default function App() {
     </View>
   );
 
-  const normalizedSelectedCategory = form.category.trim().toLowerCase();
-  const categoryOptions = [
-    ...categories,
-    ...(form.category.trim() &&
-    !categories.some((category) => category.toLowerCase() === normalizedSelectedCategory)
-      ? [form.category.trim()]
-      : []),
-  ];
+  const getSelectableOptions = (value: string, options: string[]) => {
+    const normalizedSelectedValue = value.trim().toLowerCase();
 
-  const addCategoryToForm = () => {
-    const trimmedCategory = newCategoryDraft.trim();
-
-    if (!trimmedCategory) {
-      return;
-    }
-
-    setForm((current) => ({ ...current, category: trimmedCategory }));
-    setNewCategoryDraft('');
-    setIsAddingCategory(false);
+    return [
+      ...options,
+      ...(value.trim() &&
+      !options.some((option) => option.toLowerCase() === normalizedSelectedValue)
+        ? [value.trim()]
+        : []),
+    ];
   };
 
-  const normalizedSelectedStorageLocation = form.storageLocation.trim().toLowerCase();
-  const storageLocationOptions = [
-    ...storageLocations,
-    ...(form.storageLocation.trim() &&
-    !storageLocations.some(
-      (storageLocation) => storageLocation.toLowerCase() === normalizedSelectedStorageLocation,
-    )
-      ? [form.storageLocation.trim()]
-      : []),
-  ];
+  const addSelectableValueToForm = (
+    formField: keyof Pick<ItemFormState, 'brand' | 'category' | 'color' | 'size' | 'storageLocation'>,
+    draftValue: string,
+    resetDraft: () => void,
+    stopAdding: () => void,
+  ) => {
+    const trimmedValue = draftValue.trim();
 
-  const addStorageLocationToForm = () => {
-    const trimmedStorageLocation = newStorageLocationDraft.trim();
-
-    if (!trimmedStorageLocation) {
+    if (!trimmedValue) {
       return;
     }
 
-    setForm((current) => ({ ...current, storageLocation: trimmedStorageLocation }));
-    setNewStorageLocationDraft('');
-    setIsAddingStorageLocation(false);
+    setForm((current) => ({ ...current, [formField]: trimmedValue }));
+    resetDraft();
+    stopAdding();
+  };
+
+  const renderSelectableField = ({
+    label,
+    value,
+    options,
+    isAdding,
+    draftValue,
+    emptyMessage,
+    addPlaceholder,
+    onSelect,
+    onToggleAdding,
+    onChangeDraft,
+    onAdd,
+  }: {
+    label: string;
+    value: string;
+    options: string[];
+    isAdding: boolean;
+    draftValue: string;
+    emptyMessage: string;
+    addPlaceholder: string;
+    onSelect: (nextValue: string) => void;
+    onToggleAdding: () => void;
+    onChangeDraft: (nextValue: string) => void;
+    onAdd: () => void;
+  }) => {
+    const normalizedSelectedValue = value.trim().toLowerCase();
+    const selectableOptions = getSelectableOptions(value, options);
+
+    return (
+      <>
+        <Text style={styles.inputLabel}>{label}</Text>
+        <View style={styles.conditionRow}>
+          <Pressable
+            onPress={() => {
+              onSelect('');
+              onChangeDraft('');
+            }}
+            style={[
+              styles.conditionChip,
+              !value ? styles.conditionChipActive : null,
+            ]}
+          >
+            <Text
+              style={[
+                styles.conditionChipText,
+                !value ? styles.conditionChipTextActive : null,
+              ]}
+            >
+              Not set
+            </Text>
+          </Pressable>
+          {selectableOptions.map((option) => {
+            const isSelected = normalizedSelectedValue === option.toLowerCase();
+
+            return (
+              <Pressable
+                key={option}
+                onPress={() => {
+                  onSelect(option);
+                  onChangeDraft('');
+                }}
+                style={[
+                  styles.conditionChip,
+                  isSelected ? styles.conditionChipActive : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.conditionChipText,
+                    isSelected ? styles.conditionChipTextActive : null,
+                  ]}
+                >
+                  {option}
+                </Text>
+              </Pressable>
+            );
+          })}
+          <Pressable
+            onPress={onToggleAdding}
+            style={[
+              styles.conditionChip,
+              isAdding ? styles.conditionChipActive : null,
+            ]}
+          >
+            <Text
+              style={[
+                styles.conditionChipText,
+                isAdding ? styles.conditionChipTextActive : null,
+              ]}
+            >
+              +
+            </Text>
+          </Pressable>
+        </View>
+        {isAdding ? (
+          <View style={styles.addCategoryRow}>
+            <TextInput
+              value={draftValue}
+              onChangeText={onChangeDraft}
+              placeholder={addPlaceholder}
+              style={[styles.input, styles.addCategoryInput]}
+              onSubmitEditing={onAdd}
+              returnKeyType="done"
+            />
+            <Pressable style={styles.inlinePrimaryButton} onPress={onAdd}>
+              <Text style={styles.inlinePrimaryButtonText}>Add</Text>
+            </Pressable>
+          </View>
+        ) : null}
+        {options.length === 0 ? <Text style={styles.fieldHint}>{emptyMessage}</Text> : null}
+      </>
+    );
   };
 
   const renderHeaderCard = () => (
@@ -471,114 +601,88 @@ export default function App() {
               style={styles.input}
             />
 
-            <Text style={styles.inputLabel}>Brand</Text>
-            <TextInput
-              value={form.brand}
-              onChangeText={(value) => setForm((current) => ({ ...current, brand: value }))}
-              placeholder="MSR"
-              style={styles.input}
-            />
+            {renderSelectableField({
+              label: 'Brand',
+              value: form.brand,
+              options: brands,
+              isAdding: isAddingBrand,
+              draftValue: newBrandDraft,
+              emptyMessage: 'No saved brands yet.',
+              addPlaceholder: 'Add brand',
+              onSelect: (nextValue) => {
+                setForm((current) => ({ ...current, brand: nextValue }));
+                setIsAddingBrand(false);
+              },
+              onToggleAdding: () => setIsAddingBrand((current) => !current),
+              onChangeDraft: setNewBrandDraft,
+              onAdd: () =>
+                addSelectableValueToForm('brand', newBrandDraft, () => setNewBrandDraft(''), () =>
+                  setIsAddingBrand(false),
+                ),
+            })}
 
-            <Text style={styles.inputLabel}>Color</Text>
-            <TextInput
-              value={form.color}
-              onChangeText={(value) => setForm((current) => ({ ...current, color: value }))}
-              placeholder="Green"
-              style={styles.input}
-            />
+            {renderSelectableField({
+              label: 'Color',
+              value: form.color,
+              options: colors,
+              isAdding: isAddingColor,
+              draftValue: newColorDraft,
+              emptyMessage: 'No saved colors yet.',
+              addPlaceholder: 'Add color',
+              onSelect: (nextValue) => {
+                setForm((current) => ({ ...current, color: nextValue }));
+                setIsAddingColor(false);
+              },
+              onToggleAdding: () => setIsAddingColor((current) => !current),
+              onChangeDraft: setNewColorDraft,
+              onAdd: () =>
+                addSelectableValueToForm('color', newColorDraft, () => setNewColorDraft(''), () =>
+                  setIsAddingColor(false),
+                ),
+            })}
 
-            <Text style={styles.inputLabel}>Size</Text>
-            <TextInput
-              value={form.size}
-              onChangeText={(value) => setForm((current) => ({ ...current, size: value }))}
-              placeholder="2-person"
-              style={styles.input}
-            />
+            {renderSelectableField({
+              label: 'Size',
+              value: form.size,
+              options: sizes,
+              isAdding: isAddingSize,
+              draftValue: newSizeDraft,
+              emptyMessage: 'No saved sizes yet.',
+              addPlaceholder: 'Add size',
+              onSelect: (nextValue) => {
+                setForm((current) => ({ ...current, size: nextValue }));
+                setIsAddingSize(false);
+              },
+              onToggleAdding: () => setIsAddingSize((current) => !current),
+              onChangeDraft: setNewSizeDraft,
+              onAdd: () =>
+                addSelectableValueToForm('size', newSizeDraft, () => setNewSizeDraft(''), () =>
+                  setIsAddingSize(false),
+                ),
+            })}
 
-            <Text style={styles.inputLabel}>Category</Text>
-            <View style={styles.conditionRow}>
-              <Pressable
-                onPress={() => {
-                  setForm((current) => ({ ...current, category: '' }));
-                  setIsAddingCategory(false);
-                  setNewCategoryDraft('');
-                }}
-                style={[
-                  styles.conditionChip,
-                  !form.category ? styles.conditionChipActive : null,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.conditionChipText,
-                    !form.category ? styles.conditionChipTextActive : null,
-                  ]}
-                >
-                  Not set
-                </Text>
-              </Pressable>
-              {categoryOptions.map((category) => {
-                const isSelected = normalizedSelectedCategory === category.toLowerCase();
-
-                return (
-                  <Pressable
-                    key={category}
-                    onPress={() => {
-                      setForm((current) => ({ ...current, category }));
-                      setIsAddingCategory(false);
-                      setNewCategoryDraft('');
-                    }}
-                    style={[
-                      styles.conditionChip,
-                      isSelected ? styles.conditionChipActive : null,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.conditionChipText,
-                        isSelected ? styles.conditionChipTextActive : null,
-                      ]}
-                    >
-                      {category}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-              <Pressable
-                onPress={() => setIsAddingCategory((current) => !current)}
-                style={[
-                  styles.conditionChip,
-                  isAddingCategory ? styles.conditionChipActive : null,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.conditionChipText,
-                    isAddingCategory ? styles.conditionChipTextActive : null,
-                  ]}
-                >
-                  +
-                </Text>
-              </Pressable>
-            </View>
-            {isAddingCategory ? (
-              <View style={styles.addCategoryRow}>
-                <TextInput
-                  value={newCategoryDraft}
-                  onChangeText={setNewCategoryDraft}
-                  placeholder="Add category tag"
-                  style={[styles.input, styles.addCategoryInput]}
-                  onSubmitEditing={addCategoryToForm}
-                  returnKeyType="done"
-                />
-                <Pressable style={styles.inlinePrimaryButton} onPress={addCategoryToForm}>
-                  <Text style={styles.inlinePrimaryButtonText}>Add</Text>
-                </Pressable>
-              </View>
-            ) : null}
-            {categories.length === 0 ? (
-              <Text style={styles.fieldHint}>No saved category tags yet.</Text>
-            ) : null}
+            {renderSelectableField({
+              label: 'Category',
+              value: form.category,
+              options: categories,
+              isAdding: isAddingCategory,
+              draftValue: newCategoryDraft,
+              emptyMessage: 'No saved category tags yet.',
+              addPlaceholder: 'Add category tag',
+              onSelect: (nextValue) => {
+                setForm((current) => ({ ...current, category: nextValue }));
+                setIsAddingCategory(false);
+              },
+              onToggleAdding: () => setIsAddingCategory((current) => !current),
+              onChangeDraft: setNewCategoryDraft,
+              onAdd: () =>
+                addSelectableValueToForm(
+                  'category',
+                  newCategoryDraft,
+                  () => setNewCategoryDraft(''),
+                  () => setIsAddingCategory(false),
+                ),
+            })}
 
             <Text style={styles.inputLabel}>Condition</Text>
             <View style={styles.conditionRow}>
@@ -605,91 +709,28 @@ export default function App() {
               ))}
             </View>
 
-            <Text style={styles.inputLabel}>Storage information</Text>
-            <View style={styles.conditionRow}>
-              <Pressable
-                onPress={() => {
-                  setForm((current) => ({ ...current, storageLocation: '' }));
-                  setIsAddingStorageLocation(false);
-                  setNewStorageLocationDraft('');
-                }}
-                style={[
-                  styles.conditionChip,
-                  !form.storageLocation ? styles.conditionChipActive : null,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.conditionChipText,
-                    !form.storageLocation ? styles.conditionChipTextActive : null,
-                  ]}
-                >
-                  Not set
-                </Text>
-              </Pressable>
-              {storageLocationOptions.map((storageLocation) => {
-                const isSelected =
-                  normalizedSelectedStorageLocation === storageLocation.toLowerCase();
-
-                return (
-                  <Pressable
-                    key={storageLocation}
-                    onPress={() => {
-                      setForm((current) => ({ ...current, storageLocation }));
-                      setIsAddingStorageLocation(false);
-                      setNewStorageLocationDraft('');
-                    }}
-                    style={[
-                      styles.conditionChip,
-                      isSelected ? styles.conditionChipActive : null,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.conditionChipText,
-                        isSelected ? styles.conditionChipTextActive : null,
-                      ]}
-                    >
-                      {storageLocation}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-              <Pressable
-                onPress={() => setIsAddingStorageLocation((current) => !current)}
-                style={[
-                  styles.conditionChip,
-                  isAddingStorageLocation ? styles.conditionChipActive : null,
-                ]}
-              >
-                <Text
-                  style={[
-                    styles.conditionChipText,
-                    isAddingStorageLocation ? styles.conditionChipTextActive : null,
-                  ]}
-                >
-                  +
-                </Text>
-              </Pressable>
-            </View>
-            {isAddingStorageLocation ? (
-              <View style={styles.addCategoryRow}>
-                <TextInput
-                  value={newStorageLocationDraft}
-                  onChangeText={setNewStorageLocationDraft}
-                  placeholder="Add storage information"
-                  style={[styles.input, styles.addCategoryInput]}
-                  onSubmitEditing={addStorageLocationToForm}
-                  returnKeyType="done"
-                />
-                <Pressable style={styles.inlinePrimaryButton} onPress={addStorageLocationToForm}>
-                  <Text style={styles.inlinePrimaryButtonText}>Add</Text>
-                </Pressable>
-              </View>
-            ) : null}
-            {storageLocations.length === 0 ? (
-              <Text style={styles.fieldHint}>No saved storage locations yet.</Text>
-            ) : null}
+            {renderSelectableField({
+              label: 'Storage information',
+              value: form.storageLocation,
+              options: storageLocations,
+              isAdding: isAddingStorageLocation,
+              draftValue: newStorageLocationDraft,
+              emptyMessage: 'No saved storage locations yet.',
+              addPlaceholder: 'Add storage information',
+              onSelect: (nextValue) => {
+                setForm((current) => ({ ...current, storageLocation: nextValue }));
+                setIsAddingStorageLocation(false);
+              },
+              onToggleAdding: () => setIsAddingStorageLocation((current) => !current),
+              onChangeDraft: setNewStorageLocationDraft,
+              onAdd: () =>
+                addSelectableValueToForm(
+                  'storageLocation',
+                  newStorageLocationDraft,
+                  () => setNewStorageLocationDraft(''),
+                  () => setIsAddingStorageLocation(false),
+                ),
+            })}
 
             <Text style={styles.inputLabel}>Notes</Text>
             <TextInput

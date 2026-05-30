@@ -36,59 +36,58 @@ def make_test_image(name: str = "item.jpg") -> SimpleUploadedFile:
 
 @override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
 class ItemApiTests(TestCase):
-    def test_category_list_returns_existing_non_empty_categories(self):
-        Item.objects.create(
-            name="Tent",
-            category="Camping",
-            photo=make_test_image("tent.jpg"),
-        )
-        Item.objects.create(
-            name="Helmet",
-            category="Sports",
-            photo=make_test_image("helmet.jpg"),
-        )
-        Item.objects.create(
-            name="Lantern",
-            category="Camping",
-            photo=make_test_image("lantern.jpg"),
-        )
-        Item.objects.create(
-            name="Mystery box",
-            category="",
-            photo=make_test_image("box.jpg"),
-        )
+    def assert_distinct_value_list(self, field_name, values, url, expected_values):
+        for index, value in enumerate(values):
+            Item.objects.create(
+                name=f"{field_name}-{index}",
+                **{field_name: value},
+                photo=make_test_image(f"{field_name}-{index}.jpg"),
+            )
 
-        response = self.client.get("/api/categories/")
+        response = self.client.get(url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertJSONEqual(response.content, ["Camping", "Sports"])
+        self.assertJSONEqual(response.content, expected_values)
+
+    def test_category_list_returns_existing_non_empty_categories(self):
+        self.assert_distinct_value_list(
+            "category",
+            ["Camping", "Sports", "Camping", ""],
+            "/api/categories/",
+            ["Camping", "Sports"],
+        )
+
+    def test_brand_list_returns_existing_non_empty_brands(self):
+        self.assert_distinct_value_list(
+            "brand",
+            ["MSR", "Patagonia", "MSR", ""],
+            "/api/brands/",
+            ["MSR", "Patagonia"],
+        )
+
+    def test_color_list_returns_existing_non_empty_colors(self):
+        self.assert_distinct_value_list(
+            "color",
+            ["Black", "Green", "Black", ""],
+            "/api/colors/",
+            ["Black", "Green"],
+        )
+
+    def test_size_list_returns_existing_non_empty_sizes(self):
+        self.assert_distinct_value_list(
+            "size",
+            ["2-person", "Large", "2-person", ""],
+            "/api/sizes/",
+            ["2-person", "Large"],
+        )
 
     def test_storage_location_list_returns_existing_non_empty_values(self):
-        Item.objects.create(
-            name="Tent",
-            storage_location="Garage shelf 2",
-            photo=make_test_image("tent-storage.jpg"),
+        self.assert_distinct_value_list(
+            "storage_location",
+            ["Garage shelf 2", "Basement locker", "Garage shelf 2", ""],
+            "/api/storage-locations/",
+            ["Basement locker", "Garage shelf 2"],
         )
-        Item.objects.create(
-            name="Helmet",
-            storage_location="Basement locker",
-            photo=make_test_image("helmet-storage.jpg"),
-        )
-        Item.objects.create(
-            name="Lantern",
-            storage_location="Garage shelf 2",
-            photo=make_test_image("lantern-storage.jpg"),
-        )
-        Item.objects.create(
-            name="Mystery box",
-            storage_location="",
-            photo=make_test_image("box-storage.jpg"),
-        )
-
-        response = self.client.get("/api/storage-locations/")
-
-        self.assertEqual(response.status_code, 200)
-        self.assertJSONEqual(response.content, ["Basement locker", "Garage shelf 2"])
 
     def test_item_list_returns_created_items(self):
         item = Item.objects.create(

@@ -38,7 +38,11 @@ The API exposes:
 - `GET /api/health/`
 - `GET /api/items/`
 - `POST /api/items/`
+- `GET /api/brands/`
 - `GET /api/categories/`
+- `GET /api/colors/`
+- `GET /api/sizes/`
+- `GET /api/storage-locations/`
 
 Uploaded item photos are stored under `apps/backend/media/` in development.
 
@@ -99,9 +103,9 @@ Each item currently stores:
 - a visible identifier shown as `#<user_item_id>`
 - one photo
 - optional name
-- optional brand
-- optional color
-- optional size
+- optional brand, chosen like a tag from existing values or added via `+`
+- optional color, chosen like a tag from existing values or added via `+`
+- optional size, chosen like a tag from existing values or added via `+`
 - optional category, chosen like a tag from existing values or added via `+`
 - optional condition (`new`, `good`, `fair`, `poor`)
 - optional notes
@@ -110,6 +114,8 @@ Each item currently stores:
 Only the photo is required when creating an item.
 
 Categories behave like tags in the mobile app: you can tap an existing category chip or add a new one via `+`.
+
+Brand, color, and size use the same picker pattern as categories.
 
 Storage information uses the same picker pattern: tap an existing location chip or add a new one via `+`.
 

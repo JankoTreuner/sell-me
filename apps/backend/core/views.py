@@ -7,6 +7,18 @@ from .models import Item
 from .serializers import ItemSerializer
 
 
+def get_distinct_item_values(field_name):
+    field_name_lower = f"{field_name}_lower"
+
+    return list(
+        Item.objects.exclude(**{field_name: ""})
+        .annotate(**{field_name_lower: Lower(field_name)})
+        .order_by(field_name_lower, field_name)
+        .values_list(field_name, flat=True)
+        .distinct()
+    )
+
+
 class HealthCheckView(APIView):
     authentication_classes = []
     permission_classes = []
@@ -28,31 +40,30 @@ class ItemListCreateView(generics.ListCreateAPIView):
     serializer_class = ItemSerializer
 
 
-class CategoryListView(APIView):
+class DistinctItemFieldListView(APIView):
     authentication_classes = []
     permission_classes = []
+    field_name = ""
 
     def get(self, request):
-        categories = list(
-            Item.objects.exclude(category="")
-            .annotate(category_lower=Lower("category"))
-            .order_by("category_lower", "category")
-            .values_list("category", flat=True)
-            .distinct()
-        )
-        return Response(categories)
+        return Response(get_distinct_item_values(self.field_name))
 
 
-class StorageLocationListView(APIView):
-    authentication_classes = []
-    permission_classes = []
+class CategoryListView(DistinctItemFieldListView):
+    field_name = "category"
 
-    def get(self, request):
-        storage_locations = list(
-            Item.objects.exclude(storage_location="")
-            .annotate(storage_location_lower=Lower("storage_location"))
-            .order_by("storage_location_lower", "storage_location")
-            .values_list("storage_location", flat=True)
-            .distinct()
-        )
-        return Response(storage_locations)
+
+class BrandListView(DistinctItemFieldListView):
+    field_name = "brand"
+
+
+class ColorListView(DistinctItemFieldListView):
+    field_name = "color"
+
+
+class SizeListView(DistinctItemFieldListView):
+    field_name = "size"
+
+
+class StorageLocationListView(DistinctItemFieldListView):
+    field_name = "storage_location"
