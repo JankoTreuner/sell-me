@@ -102,7 +102,6 @@ Each item currently stores:
 
 - a visible identifier shown as `#<user_item_id>`
 - one photo
-- optional name
 - optional brand, chosen like a tag from existing values or added via `+`
 - optional color, chosen like a tag from existing values or added via `+`
 - optional size, chosen like a tag from existing values or added via `+`

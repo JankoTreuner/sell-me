@@ -8,7 +8,6 @@ class Item(models.Model):
         FAIR = "fair", "Fair"
         POOR = "poor", "Poor"
 
-    name = models.CharField(max_length=255, blank=True)
     brand = models.CharField(max_length=255, blank=True)
     color = models.CharField(max_length=255, blank=True)
     size = models.CharField(max_length=255, blank=True)
@@ -23,4 +22,4 @@ class Item(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self) -> str:
-        return self.name or "Untitled item"
+        return f"Item #{self.pk}" if self.pk else "Item"

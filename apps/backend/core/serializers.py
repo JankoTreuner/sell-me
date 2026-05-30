@@ -11,7 +11,6 @@ class ItemSerializer(serializers.ModelSerializer):
         fields = [
             "id",
             "user_item_id",
-            "name",
             "brand",
             "color",
             "size",

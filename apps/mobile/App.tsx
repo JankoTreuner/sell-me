@@ -43,7 +43,6 @@ type StatusState = {
 type InventoryItem = {
   id: number;
   user_item_id: number;
-  name: string;
   brand: string;
   color: string;
   size: string;
@@ -56,7 +55,6 @@ type InventoryItem = {
 };
 
 type ItemFormState = {
-  name: string;
   brand: string;
   color: string;
   size: string;
@@ -67,7 +65,6 @@ type ItemFormState = {
 };
 
 const initialFormState: ItemFormState = {
-  name: '',
   brand: '',
   color: '',
   size: '',
@@ -291,17 +288,12 @@ export default function App() {
     });
 
     const formData = new FormData();
-    const trimmedName = form.name.trim();
     const trimmedBrand = form.brand.trim();
     const trimmedColor = form.color.trim();
     const trimmedSize = form.size.trim();
     const trimmedCategory = form.category.trim();
     const trimmedNotes = form.notes.trim();
     const trimmedStorageLocation = form.storageLocation.trim();
-
-    if (trimmedName) {
-      formData.append('name', trimmedName);
-    }
 
     if (trimmedBrand) {
       formData.append('brand', trimmedBrand);
@@ -394,10 +386,7 @@ export default function App() {
       <Image source={{ uri: item.photo }} style={styles.itemImage} />
       <View style={styles.itemContent}>
         <View style={styles.itemHeader}>
-          <View style={styles.itemTitleBlock}>
-            <Text style={styles.itemIdentifier}>#{item.user_item_id}</Text>
-            <Text style={styles.itemTitle}>{item.name || 'Untitled item'}</Text>
-          </View>
+          <Text style={styles.itemIdentifier}>#{item.user_item_id}</Text>
           <Text style={styles.itemCondition}>{formatCondition(item.condition)}</Text>
         </View>
         <Text style={styles.itemMeta}>Category: {item.category || 'Not set'}</Text>
@@ -593,14 +582,6 @@ export default function App() {
             </View>
 
             <Text style={styles.sectionTitle}>Item details</Text>
-            <Text style={styles.inputLabel}>Name</Text>
-            <TextInput
-              value={form.name}
-              onChangeText={(value) => setForm((current) => ({ ...current, name: value }))}
-              placeholder="Camping stove"
-              style={styles.input}
-            />
-
             {renderSelectableField({
               label: 'Brand',
               value: form.brand,
@@ -1092,19 +1073,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
-  itemTitleBlock: {
-    flex: 1,
-    gap: 2,
-  },
   itemIdentifier: {
     color: '#2563eb',
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  itemTitle: {
+    flex: 1,
     fontSize: 18,
     fontWeight: '700',
-    color: '#0f172a',
   },
   itemCondition: {
     color: '#2563eb',

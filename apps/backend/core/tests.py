@@ -39,7 +39,6 @@ class ItemApiTests(TestCase):
     def assert_distinct_value_list(self, field_name, values, url, expected_values):
         for index, value in enumerate(values):
             Item.objects.create(
-                name=f"{field_name}-{index}",
                 **{field_name: value},
                 photo=make_test_image(f"{field_name}-{index}.jpg"),
             )
@@ -91,7 +90,6 @@ class ItemApiTests(TestCase):
 
     def test_item_list_returns_created_items(self):
         item = Item.objects.create(
-            name="Tent",
             brand="MSR",
             color="Green",
             size="2-person",
@@ -109,7 +107,6 @@ class ItemApiTests(TestCase):
         payload = response.json()[0]
         self.assertEqual(payload["id"], item.id)
         self.assertEqual(payload["user_item_id"], item.id)
-        self.assertEqual(payload["name"], "Tent")
         self.assertEqual(payload["brand"], "MSR")
         self.assertEqual(payload["color"], "Green")
         self.assertEqual(payload["size"], "2-person")
@@ -122,7 +119,6 @@ class ItemApiTests(TestCase):
         response = self.client.post(
             "/api/items/",
             data={
-                "name": "Skateboard",
                 "brand": "Santa Cruz",
                 "color": "Black",
                 "size": "8.0",
@@ -138,7 +134,6 @@ class ItemApiTests(TestCase):
         self.assertEqual(Item.objects.count(), 1)
         item = Item.objects.get()
         self.assertEqual(response.json()["user_item_id"], item.id)
-        self.assertEqual(item.name, "Skateboard")
         self.assertEqual(item.brand, "Santa Cruz")
         self.assertEqual(item.color, "Black")
         self.assertEqual(item.size, "8.0")
@@ -158,7 +153,6 @@ class ItemApiTests(TestCase):
         self.assertEqual(Item.objects.count(), 1)
         item = Item.objects.get()
         self.assertEqual(response.json()["user_item_id"], item.id)
-        self.assertEqual(item.name, "")
         self.assertEqual(item.brand, "")
         self.assertEqual(item.color, "")
         self.assertEqual(item.size, "")
