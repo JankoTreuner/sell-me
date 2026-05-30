@@ -9,6 +9,8 @@ class Item(models.Model):
         POOR = "poor", "Poor"
 
     name = models.CharField(max_length=255, blank=True)
+    brand = models.CharField(max_length=255, blank=True)
+    color = models.CharField(max_length=255, blank=True)
     category = models.CharField(max_length=255, blank=True)
     condition = models.CharField(max_length=16, choices=Condition.choices, blank=True)
     notes = models.TextField(blank=True)

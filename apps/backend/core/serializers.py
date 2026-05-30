@@ -12,6 +12,8 @@ class ItemSerializer(serializers.ModelSerializer):
             "id",
             "user_item_id",
             "name",
+            "brand",
+            "color",
             "category",
             "condition",
             "notes",

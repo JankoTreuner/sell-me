@@ -93,6 +93,8 @@ class ItemApiTests(TestCase):
     def test_item_list_returns_created_items(self):
         item = Item.objects.create(
             name="Tent",
+            brand="MSR",
+            color="Green",
             category="Camping",
             condition=Item.Condition.GOOD,
             notes="Two-person tent",
@@ -108,6 +110,8 @@ class ItemApiTests(TestCase):
         self.assertEqual(payload["id"], item.id)
         self.assertEqual(payload["user_item_id"], item.id)
         self.assertEqual(payload["name"], "Tent")
+        self.assertEqual(payload["brand"], "MSR")
+        self.assertEqual(payload["color"], "Green")
         self.assertEqual(payload["category"], "Camping")
         self.assertEqual(payload["condition"], Item.Condition.GOOD)
         self.assertEqual(payload["storage_location"], "Garage shelf 2")
@@ -118,6 +122,8 @@ class ItemApiTests(TestCase):
             "/api/items/",
             data={
                 "name": "Skateboard",
+                "brand": "Santa Cruz",
+                "color": "Black",
                 "category": "Sports",
                 "condition": Item.Condition.FAIR,
                 "notes": "Needs new wheels",
@@ -131,6 +137,8 @@ class ItemApiTests(TestCase):
         item = Item.objects.get()
         self.assertEqual(response.json()["user_item_id"], item.id)
         self.assertEqual(item.name, "Skateboard")
+        self.assertEqual(item.brand, "Santa Cruz")
+        self.assertEqual(item.color, "Black")
         self.assertEqual(item.category, "Sports")
         self.assertEqual(item.condition, Item.Condition.FAIR)
         self.assertEqual(item.storage_location, "Basement locker")
@@ -148,6 +156,8 @@ class ItemApiTests(TestCase):
         item = Item.objects.get()
         self.assertEqual(response.json()["user_item_id"], item.id)
         self.assertEqual(item.name, "")
+        self.assertEqual(item.brand, "")
+        self.assertEqual(item.color, "")
         self.assertEqual(item.category, "")
         self.assertEqual(item.condition, "")
         self.assertEqual(item.notes, "")

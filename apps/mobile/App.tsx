@@ -41,6 +41,8 @@ type InventoryItem = {
   id: number;
   user_item_id: number;
   name: string;
+  brand: string;
+  color: string;
   category: string;
   condition: string;
   notes: string;
@@ -51,6 +53,8 @@ type InventoryItem = {
 
 type ItemFormState = {
   name: string;
+  brand: string;
+  color: string;
   category: string;
   condition: Condition;
   notes: string;
@@ -59,6 +63,8 @@ type ItemFormState = {
 
 const initialFormState: ItemFormState = {
   name: '',
+  brand: '',
+  color: '',
   category: '',
   condition: '',
   notes: '',
@@ -265,12 +271,22 @@ export default function App() {
 
     const formData = new FormData();
     const trimmedName = form.name.trim();
+    const trimmedBrand = form.brand.trim();
+    const trimmedColor = form.color.trim();
     const trimmedCategory = form.category.trim();
     const trimmedNotes = form.notes.trim();
     const trimmedStorageLocation = form.storageLocation.trim();
 
     if (trimmedName) {
       formData.append('name', trimmedName);
+    }
+
+    if (trimmedBrand) {
+      formData.append('brand', trimmedBrand);
+    }
+
+    if (trimmedColor) {
+      formData.append('color', trimmedColor);
     }
 
     if (trimmedCategory) {
@@ -346,6 +362,8 @@ export default function App() {
           <Text style={styles.itemCondition}>{formatCondition(item.condition)}</Text>
         </View>
         <Text style={styles.itemMeta}>Category: {item.category || 'Not set'}</Text>
+        <Text style={styles.itemMeta}>Brand: {item.brand || 'Not set'}</Text>
+        <Text style={styles.itemMeta}>Color: {item.color || 'Not set'}</Text>
         <Text style={styles.itemMeta}>Stored at: {item.storage_location || 'Not set'}</Text>
         {item.notes ? <Text style={styles.itemNotes}>{item.notes}</Text> : null}
         <Text style={styles.itemTimestamp}>
@@ -441,6 +459,22 @@ export default function App() {
               value={form.name}
               onChangeText={(value) => setForm((current) => ({ ...current, name: value }))}
               placeholder="Camping stove"
+              style={styles.input}
+            />
+
+            <Text style={styles.inputLabel}>Brand</Text>
+            <TextInput
+              value={form.brand}
+              onChangeText={(value) => setForm((current) => ({ ...current, brand: value }))}
+              placeholder="MSR"
+              style={styles.input}
+            />
+
+            <Text style={styles.inputLabel}>Color</Text>
+            <TextInput
+              value={form.color}
+              onChangeText={(value) => setForm((current) => ({ ...current, color: value }))}
+              placeholder="Green"
               style={styles.input}
             />
 
