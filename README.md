@@ -57,6 +57,38 @@ Stop the container with:
 make backend-docker-down
 ```
 
+### Backup and restore
+
+Create a backup archive of the SQLite database and uploaded media:
+
+```bash
+make backend-backup
+```
+
+This writes a timestamped archive to `backups/`. The scripts auto-detect whether they should back up the Docker volume (`sell-me_backend_data`) or the local backend files (`apps/backend/db.sqlite3` and `apps/backend/media/`).
+
+To force one mode explicitly:
+
+```bash
+./scripts/backup-backend-data.sh --docker
+./scripts/backup-backend-data.sh --local
+```
+
+Restore from an archive:
+
+```bash
+make backend-restore BACKUP=backups/sell-me-backup-YYYYmmdd-HHMMSS.tar.gz
+```
+
+You can also force the restore mode explicitly:
+
+```bash
+./scripts/restore-backend-data.sh --docker backups/sell-me-backup-YYYYmmdd-HHMMSS.tar.gz
+./scripts/restore-backend-data.sh --local backups/sell-me-backup-YYYYmmdd-HHMMSS.tar.gz
+```
+
+The restore script refuses to overwrite the Docker volume while the `backend` container is still running. For local restores, it creates `.pre-restore-...` copies of the current database and media directory before replacing them.
+
 If you need the backend reachable from other devices on your network, use:
 
 ```bash
@@ -179,6 +211,8 @@ make backend-run-lan
 make backend-docker-build
 make backend-docker-run
 make backend-docker-down
+make backend-backup
+make backend-restore BACKUP=backups/...
 npm run mobile:start
 npm run mobile:android
 npm run mobile:ios

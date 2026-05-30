@@ -1,4 +1,4 @@
-.PHONY: backend-install backend-migrate backend-run backend-run-lan backend-docker-build backend-docker-run backend-docker-down mobile-install bootstrap
+.PHONY: backend-install backend-migrate backend-run backend-run-lan backend-docker-build backend-docker-run backend-docker-down backend-backup backend-restore mobile-install bootstrap
 
 BACKEND_DIR := apps/backend
 BACKEND_VENV := $(BACKEND_DIR)/.venv
@@ -26,6 +26,13 @@ backend-docker-run:
 
 backend-docker-down:
 	docker compose down
+
+backend-backup:
+	./scripts/backup-backend-data.sh
+
+backend-restore:
+	@test -n "$(BACKUP)" || (echo "Set BACKUP=/path/to/archive.tar.gz" >&2; exit 1)
+	./scripts/restore-backend-data.sh $(BACKUP)
 
 mobile-install:
 	npm install

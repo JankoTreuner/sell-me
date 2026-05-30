@@ -13,6 +13,7 @@ node_modules/
 dist/
 web-build/
 sell-me-rc1.tar
+backups/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
