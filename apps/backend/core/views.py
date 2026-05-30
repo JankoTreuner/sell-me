@@ -38,24 +38,18 @@ class HealthCheckView(APIView):
 
 
 class ItemListCreateView(generics.ListCreateAPIView):
-    authentication_classes = []
     parser_classes = [parsers.MultiPartParser, parsers.FormParser]
-    permission_classes = []
     queryset = Item.objects.all()
     serializer_class = ItemSerializer
 
 
 class ItemDestroyView(generics.DestroyAPIView):
-    authentication_classes = []
-    permission_classes = []
     queryset = Item.objects.all()
     serializer_class = ItemSerializer
 
 
 class ItemSuggestionView(APIView):
-    authentication_classes = []
     parser_classes = [parsers.MultiPartParser, parsers.FormParser]
-    permission_classes = []
 
     def post(self, request):
         photo = request.FILES.get("photo")
@@ -73,8 +67,6 @@ class ItemSuggestionView(APIView):
 
 
 class DistinctItemFieldListView(APIView):
-    authentication_classes = []
-    permission_classes = []
     field_name = ""
 
     def get(self, request):

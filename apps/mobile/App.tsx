@@ -20,10 +20,12 @@ import {
 } from 'react-native';
 
 import {
+  API_AUTH_TOKEN,
   API_BASE_URL,
   BRANDS_URL,
   CATEGORIES_URL,
   COLORS_URL,
+  getApiRequestInit,
   ITEM_SUGGESTIONS_URL,
   ITEMS_URL,
   SIZES_URL,
@@ -175,7 +177,7 @@ export default function App() {
     });
 
     try {
-      const response = await fetch(ITEMS_URL);
+      const response = await fetch(ITEMS_URL, getApiRequestInit());
       const payload = (await response.json()) as unknown;
 
       if (!response.ok) {
@@ -215,7 +217,7 @@ export default function App() {
 
   const loadOptionValues = async (url: string, setter: (values: string[]) => void) => {
     try {
-      const response = await fetch(url);
+      const response = await fetch(url, getApiRequestInit());
       const payload = (await response.json()) as unknown;
 
       if (!response.ok) {
@@ -359,6 +361,7 @@ export default function App() {
 
     try {
       const response = await fetch(ITEMS_URL, {
+        ...getApiRequestInit(),
         method: 'POST',
         body: formData,
       });
@@ -426,6 +429,7 @@ export default function App() {
 
     try {
       const response = await fetch(ITEM_SUGGESTIONS_URL, {
+        ...getApiRequestInit(),
         method: 'POST',
         body: formData,
       });
@@ -500,6 +504,7 @@ export default function App() {
 
     try {
       const response = await fetch(`${ITEMS_URL}${item.id}/`, {
+        ...getApiRequestInit(),
         method: 'DELETE',
       });
 
@@ -726,6 +731,8 @@ export default function App() {
       <Text style={styles.subtitle}>Inventarise items and browse what is already stored.</Text>
       <Text style={styles.apiLabel}>Configured API</Text>
       <Text style={styles.apiValue}>{API_BASE_URL}</Text>
+      <Text style={styles.apiLabel}>API authentication</Text>
+      <Text style={styles.apiValue}>{API_AUTH_TOKEN ? 'Bearer token configured' : 'No token configured'}</Text>
     </View>
   );
 

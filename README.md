@@ -25,6 +25,12 @@ make backend-migrate
 make backend-run
 ```
 
+Set a shared API token in `apps/backend/.env` so every API endpoint except `/api/health/` requires authentication:
+
+```env
+DJANGO_API_TOKEN=<generate-a-long-random-token>
+```
+
 `make backend-run` starts the Django development server on `http://127.0.0.1:8000/`. Keep that terminal running while you use the app.
 
 ### Backend in Docker
@@ -36,6 +42,8 @@ make backend-docker-run
 ```
 
 This builds the backend image from `apps/backend/Dockerfile` and starts Django on `http://127.0.0.1:8000/` through `compose.yaml`. The container runs migrations on startup and stores the SQLite database plus uploaded photos in a persistent Docker volume.
+
+Before starting the container, set `DJANGO_API_TOKEN` in `apps/backend/.env`. The mobile app must send the same token as `EXPO_PUBLIC_API_TOKEN`.
 
 If you change Python dependencies, rebuild with:
 
@@ -57,16 +65,16 @@ make backend-run-lan
 
 The API exposes:
 
-- `GET /api/health/`
-- `GET /api/items/`
-- `POST /api/items/`
-- `POST /api/items/suggest/`
-- `DELETE /api/items/<id>/`
-- `GET /api/brands/`
-- `GET /api/categories/`
-- `GET /api/colors/`
-- `GET /api/sizes/`
-- `GET /api/storage-locations/`
+- `GET /api/health/` (public)
+- `GET /api/items/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `POST /api/items/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `POST /api/items/suggest/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `DELETE /api/items/<id>/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `GET /api/brands/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `GET /api/categories/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `GET /api/colors/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `GET /api/sizes/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `GET /api/storage-locations/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
 
 Uploaded item photos are stored under `apps/backend/media/` in development.
 
@@ -89,13 +97,20 @@ The Expo app is pinned to **SDK 54** and includes camera/library access for item
 
 By default the mobile app targets `http://127.0.0.1:8000/api`.
 
+Set the same token in `apps/mobile/.env`:
+
+```env
+EXPO_PUBLIC_API_TOKEN=<the-same-token-as-django_api_token>
+```
+
 When running the Expo app on **iOS Simulator** with the backend hosted locally on the same machine:
 
 1. Start the backend with either `make backend-run` or `make backend-docker-run`.
 2. In another terminal, start Expo with `npm run mobile:start`.
 3. Press `i` in the Expo terminal, or run `npm run mobile:ios`.
 4. Leave `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` set to `http://127.0.0.1:8000/api`.
-5. Use the iOS-style bottom tabs to open **Create item**, switch to **Items** to see saved inventory entries, and open **Info** for the app description and configured API.
+5. Set `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` to the same value as `DJANGO_API_TOKEN` in `apps/backend/.env`.
+6. Use the iOS-style bottom tabs to open **Create item**, switch to **Items** to see saved inventory entries, and open **Info** for the app description, configured API, and whether a token is configured in the app.
 
 When running the Expo app on a **physical iOS device**, use a **stable HTTPS tunnel** as the default pattern:
 
@@ -113,9 +128,10 @@ When running the Expo app on a **physical iOS device**, use a **stable HTTPS tun
    EXPO_PUBLIC_API_URL=https://api-your-name.ngrok-free.app/api
    ```
 
-5. Restart the backend and Expo after changing `.env`.
-6. Start Expo with `npm run mobile:start`, then open the app on the device.
-7. Use the iOS-style bottom tabs to open **Create item**, optionally tap **Suggest details (AI)** after selecting a photo, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
+5. Set `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` to the same value as `DJANGO_API_TOKEN` in `apps/backend/.env`.
+6. Restart the backend and Expo after changing `.env`.
+7. Start Expo with `npm run mobile:start`, then open the app on the device.
+8. Use the iOS-style bottom tabs to open **Create item**, optionally tap **Suggest details (AI)** after selecting a photo, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
 
 Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
 
@@ -126,7 +142,8 @@ If you do not want to use a tunnel and your phone is on the same Wi-Fi network, 
 1. If you run the backend directly, start it with `make backend-run-lan`.
 2. If you run the backend in Docker, keep `make backend-docker-run` running and use the host machine's LAN IP.
 3. Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to `http://<your-lan-ip>:8000/api`.
-4. Restart Expo after changing `.env`.
+4. Keep `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` matched to `DJANGO_API_TOKEN` in `apps/backend/.env`.
+5. Restart Expo after changing `.env`.
 
 ## Inventory item fields
 

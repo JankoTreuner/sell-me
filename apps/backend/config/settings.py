@@ -147,6 +147,12 @@ MEDIA_URL = "media/"
 MEDIA_ROOT = env_path("DJANGO_MEDIA_ROOT", BASE_DIR / "media")
 
 REST_FRAMEWORK = {
+    "DEFAULT_AUTHENTICATION_CLASSES": [
+        "core.authentication.ApiTokenAuthentication",
+    ],
+    "DEFAULT_PERMISSION_CLASSES": [
+        "rest_framework.permissions.IsAuthenticated",
+    ],
     "DEFAULT_RENDERER_CLASSES": [
         "rest_framework.renderers.JSONRenderer",
         *(
@@ -157,6 +163,7 @@ REST_FRAMEWORK = {
     ],
 }
 
+API_AUTH_TOKEN = os.getenv("DJANGO_API_TOKEN", "")
 ITEM_SUGGESTIONS_AI_BASE_URL = os.getenv(
     "ITEM_SUGGESTIONS_AI_BASE_URL",
     "https://api.openai.com/v1",

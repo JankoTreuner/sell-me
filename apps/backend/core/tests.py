@@ -35,8 +35,10 @@ def make_test_image(name: str = "item.jpg") -> SimpleUploadedFile:
     return SimpleUploadedFile(name, buffer.read(), content_type="image/jpeg")
 
 
-@override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT)
+@override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT, API_AUTH_TOKEN="test-api-token")
 class ItemApiTests(TestCase):
+    auth_headers = {"HTTP_AUTHORIZATION": "Bearer test-api-token"}
+
     def assert_distinct_value_list(self, field_name, values, url, expected_values):
         for index, value in enumerate(values):
             Item.objects.create(
@@ -44,7 +46,7 @@ class ItemApiTests(TestCase):
                 photo=make_test_image(f"{field_name}-{index}.jpg"),
             )
 
-        response = self.client.get(url)
+        response = self.client.get(url, **self.auth_headers)
 
         self.assertEqual(response.status_code, 200)
         self.assertJSONEqual(response.content, expected_values)
@@ -101,7 +103,7 @@ class ItemApiTests(TestCase):
             photo=make_test_image(),
         )
 
-        response = self.client.get("/api/items/")
+        response = self.client.get("/api/items/", **self.auth_headers)
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.json()), 1)
@@ -129,6 +131,7 @@ class ItemApiTests(TestCase):
                 "storage_location": "Basement locker",
                 "photo": make_test_image("skateboard.jpg"),
             },
+            **self.auth_headers,
         )
 
         self.assertEqual(response.status_code, 201)
@@ -148,6 +151,7 @@ class ItemApiTests(TestCase):
             data={
                 "photo": make_test_image("photo-only.jpg"),
             },
+            **self.auth_headers,
         )
 
         self.assertEqual(response.status_code, 201)
@@ -165,7 +169,7 @@ class ItemApiTests(TestCase):
     def test_item_delete_removes_existing_item(self):
         item = Item.objects.create(photo=make_test_image("delete-me.jpg"))
 
-        response = self.client.delete(f"/api/items/{item.id}/")
+        response = self.client.delete(f"/api/items/{item.id}/", **self.auth_headers)
 
         self.assertEqual(response.status_code, 204)
         self.assertFalse(Item.objects.filter(id=item.id).exists())
@@ -175,6 +179,7 @@ class ItemApiTests(TestCase):
         response = self.client.post(
             "/api/items/suggest/",
             data={"photo": make_test_image("suggest-unavailable.jpg")},
+            **self.auth_headers,
         )
 
         self.assertEqual(response.status_code, 503)
@@ -199,6 +204,7 @@ class ItemApiTests(TestCase):
         response = self.client.post(
             "/api/items/suggest/",
             data={"photo": make_test_image("suggest-success.jpg")},
+            **self.auth_headers,
         )
 
         self.assertEqual(response.status_code, 200)
@@ -213,3 +219,19 @@ class ItemApiTests(TestCase):
             },
         )
         self.assertTrue(suggest_item_details_mock.called)
+
+    def test_item_list_rejects_missing_authentication(self):
+        response = self.client.get("/api/items/")
+
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(response.json()["detail"], "Authentication credentials were not provided.")
+
+    @override_settings(API_AUTH_TOKEN="")
+    def test_item_list_returns_service_error_when_api_token_is_not_configured(self):
+        response = self.client.get("/api/items/", **self.auth_headers)
+
+        self.assertEqual(response.status_code, 401)
+        self.assertEqual(
+            response.json()["detail"],
+            "API authentication is not configured on the backend. Set DJANGO_API_TOKEN to enable authenticated access.",
+        )
