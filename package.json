@@ -1,0 +1,20 @@
+{
+  "name": "sell-me",
+  "private": true,
+  "workspaces": [
+    "apps/mobile"
+  ],
+  "overrides": {
+    "expo": "~54.0.35",
+    "react-native": "0.81.5",
+    "@react-native/codegen": "0.81.5",
+    "@react-native/virtualized-lists": "0.81.5"
+  },
+  "scripts": {
+    "mobile:start": "npm run start --workspace @sell-me/mobile",
+    "mobile:android": "npm run android --workspace @sell-me/mobile",
+    "mobile:ios": "npm run ios --workspace @sell-me/mobile",
+    "mobile:web": "npm run web --workspace @sell-me/mobile",
+    "typecheck:mobile": "npm run typecheck --workspace @sell-me/mobile"
+  }
+}

@@ -1,2 +1,122 @@
 # sell-me
-This application aims to organise your belongings and sell them
+
+Monorepo for a Django backend and an Expo-managed React Native frontend for building a simple home inventory.
+
+## Repository layout
+
+- `apps/backend` - Django API, local SQLite database, inventory item API, media uploads
+- `apps/mobile` - Expo React Native app for creating and listing inventorised items
+
+## Current product scope
+
+The first version covers two mobile use cases:
+
+1. Inventarise an item by taking or choosing one photo, entering its properties, and saving it.
+2. List inventorised items with their image, category, condition, and storage information.
+
+## Quick start
+
+### Backend
+
+```bash
+make backend-install
+cp apps/backend/.env.example apps/backend/.env
+make backend-migrate
+make backend-run
+```
+
+`make backend-run` starts the Django development server on `http://127.0.0.1:8000/`. Keep that terminal running while you use the app.
+
+If you need the backend reachable from other devices on your network, use:
+
+```bash
+make backend-run-lan
+```
+
+The API exposes:
+
+- `GET /api/health/`
+- `GET /api/items/`
+- `POST /api/items/`
+- `GET /api/categories/`
+
+Uploaded item photos are stored under `apps/backend/media/` in development.
+
+### Mobile
+
+```bash
+npm install
+cp apps/mobile/.env.example apps/mobile/.env
+npm run mobile:start
+```
+
+The Expo app is pinned to **SDK 54** and includes camera/library access for item photos.
+
+By default the mobile app targets `http://127.0.0.1:8000/api`.
+
+When running the Expo app on **iOS Simulator** with the backend hosted locally on the same machine:
+
+1. Start the backend with `make backend-run`.
+2. In another terminal, start Expo with `npm run mobile:start`.
+3. Press `i` in the Expo terminal, or run `npm run mobile:ios`.
+4. Leave `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` set to `http://127.0.0.1:8000/api`.
+5. Use the **Create item** tab to add an item, then switch to **List items** to see saved inventory entries.
+
+When running the Expo app on a **physical iOS device**, use a **stable HTTPS tunnel** as the default pattern:
+
+1. Start the backend with `make backend-run`.
+2. Start a tunnel to the local backend, for example with ngrok:
+
+   ```bash
+   ngrok http 8000
+   ```
+
+3. Copy the HTTPS hostname from ngrok, for example `https://api-your-name.ngrok-free.app`.
+4. Update `apps/mobile/.env`:
+
+   ```env
+   EXPO_PUBLIC_API_URL=https://api-your-name.ngrok-free.app/api
+   ```
+
+5. Restart the backend and Expo after changing `.env`.
+6. Start Expo with `npm run mobile:start`, then open the app on the device.
+7. Use the **Create item** tab to capture or choose a photo, save the item, and review it in **List items**.
+
+Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
+
+If you also expose a browser-based client from a non-local origin, add that client origin to `DJANGO_CORS_ALLOWED_ORIGINS` and `DJANGO_CSRF_TRUSTED_ORIGINS` too.
+
+If you do not want to use a tunnel and your phone is on the same Wi-Fi network, use the **LAN fallback** instead:
+
+1. Start the backend with `make backend-run-lan`.
+2. Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to `http://<your-lan-ip>:8000/api`.
+3. Restart the backend and Expo.
+
+## Inventory item fields
+
+Each item currently stores:
+
+- one photo
+- optional name
+- optional category, with tag-style reuse of existing categories
+- optional condition (`new`, `good`, `fair`, `poor`)
+- optional notes
+- optional storage information
+
+Only the photo is required when creating an item.
+
+Categories behave like tags in the mobile app: you can tap an existing category suggestion or type a new one.
+
+## Useful commands
+
+```bash
+make backend-install
+make backend-migrate
+make backend-run
+make backend-run-lan
+npm run mobile:start
+npm run mobile:android
+npm run mobile:ios
+npm run mobile:web
+npm run typecheck:mobile
+```
