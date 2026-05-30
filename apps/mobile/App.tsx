@@ -43,6 +43,7 @@ type InventoryItem = {
   name: string;
   brand: string;
   color: string;
+  size: string;
   category: string;
   condition: string;
   notes: string;
@@ -55,6 +56,7 @@ type ItemFormState = {
   name: string;
   brand: string;
   color: string;
+  size: string;
   category: string;
   condition: Condition;
   notes: string;
@@ -65,6 +67,7 @@ const initialFormState: ItemFormState = {
   name: '',
   brand: '',
   color: '',
+  size: '',
   category: '',
   condition: '',
   notes: '',
@@ -273,6 +276,7 @@ export default function App() {
     const trimmedName = form.name.trim();
     const trimmedBrand = form.brand.trim();
     const trimmedColor = form.color.trim();
+    const trimmedSize = form.size.trim();
     const trimmedCategory = form.category.trim();
     const trimmedNotes = form.notes.trim();
     const trimmedStorageLocation = form.storageLocation.trim();
@@ -287,6 +291,10 @@ export default function App() {
 
     if (trimmedColor) {
       formData.append('color', trimmedColor);
+    }
+
+    if (trimmedSize) {
+      formData.append('size', trimmedSize);
     }
 
     if (trimmedCategory) {
@@ -364,6 +372,7 @@ export default function App() {
         <Text style={styles.itemMeta}>Category: {item.category || 'Not set'}</Text>
         <Text style={styles.itemMeta}>Brand: {item.brand || 'Not set'}</Text>
         <Text style={styles.itemMeta}>Color: {item.color || 'Not set'}</Text>
+        <Text style={styles.itemMeta}>Size: {item.size || 'Not set'}</Text>
         <Text style={styles.itemMeta}>Stored at: {item.storage_location || 'Not set'}</Text>
         {item.notes ? <Text style={styles.itemNotes}>{item.notes}</Text> : null}
         <Text style={styles.itemTimestamp}>
@@ -475,6 +484,14 @@ export default function App() {
               value={form.color}
               onChangeText={(value) => setForm((current) => ({ ...current, color: value }))}
               placeholder="Green"
+              style={styles.input}
+            />
+
+            <Text style={styles.inputLabel}>Size</Text>
+            <TextInput
+              value={form.size}
+              onChangeText={(value) => setForm((current) => ({ ...current, size: value }))}
+              placeholder="2-person"
               style={styles.input}
             />
 

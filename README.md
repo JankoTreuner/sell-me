@@ -12,7 +12,7 @@ Monorepo for a Django backend and an Expo-managed React Native frontend for buil
 The first version covers two mobile use cases:
 
 1. Inventarise an item by taking or choosing one photo, entering its properties, and saving it.
-2. List inventorised items with their `#` identifier, image, brand, color, category, condition, and storage information.
+2. List inventorised items with their `#` identifier, image, brand, color, size, category, condition, and storage information.
 
 ## Quick start
 
@@ -101,6 +101,7 @@ Each item currently stores:
 - optional name
 - optional brand
 - optional color
+- optional size
 - optional category, chosen like a tag from existing values or added via `+`
 - optional condition (`new`, `good`, `fair`, `poor`)
 - optional notes

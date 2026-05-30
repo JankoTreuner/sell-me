@@ -95,6 +95,7 @@ class ItemApiTests(TestCase):
             name="Tent",
             brand="MSR",
             color="Green",
+            size="2-person",
             category="Camping",
             condition=Item.Condition.GOOD,
             notes="Two-person tent",
@@ -112,6 +113,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(payload["name"], "Tent")
         self.assertEqual(payload["brand"], "MSR")
         self.assertEqual(payload["color"], "Green")
+        self.assertEqual(payload["size"], "2-person")
         self.assertEqual(payload["category"], "Camping")
         self.assertEqual(payload["condition"], Item.Condition.GOOD)
         self.assertEqual(payload["storage_location"], "Garage shelf 2")
@@ -124,6 +126,7 @@ class ItemApiTests(TestCase):
                 "name": "Skateboard",
                 "brand": "Santa Cruz",
                 "color": "Black",
+                "size": "8.0",
                 "category": "Sports",
                 "condition": Item.Condition.FAIR,
                 "notes": "Needs new wheels",
@@ -139,6 +142,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(item.name, "Skateboard")
         self.assertEqual(item.brand, "Santa Cruz")
         self.assertEqual(item.color, "Black")
+        self.assertEqual(item.size, "8.0")
         self.assertEqual(item.category, "Sports")
         self.assertEqual(item.condition, Item.Condition.FAIR)
         self.assertEqual(item.storage_location, "Basement locker")
@@ -158,6 +162,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(item.name, "")
         self.assertEqual(item.brand, "")
         self.assertEqual(item.color, "")
+        self.assertEqual(item.size, "")
         self.assertEqual(item.category, "")
         self.assertEqual(item.condition, "")
         self.assertEqual(item.notes, "")
