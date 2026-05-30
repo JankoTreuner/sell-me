@@ -160,3 +160,11 @@ class ItemApiTests(TestCase):
         self.assertEqual(item.condition, "")
         self.assertEqual(item.notes, "")
         self.assertEqual(item.storage_location, "")
+
+    def test_item_delete_removes_existing_item(self):
+        item = Item.objects.create(photo=make_test_image("delete-me.jpg"))
+
+        response = self.client.delete(f"/api/items/{item.id}/")
+
+        self.assertEqual(response.status_code, 204)
+        self.assertFalse(Item.objects.filter(id=item.id).exists())

@@ -12,7 +12,7 @@ Monorepo for a Django backend and an Expo-managed React Native frontend for buil
 The first version covers two mobile use cases:
 
 1. Inventarise an item by taking or choosing one photo, entering its properties, and saving it.
-2. List inventorised items with their `#` identifier, image, brand, color, size, category, condition, and storage information.
+2. List inventorised items with their `#` identifier, image, brand, color, size, category, condition, and storage information, and delete them when needed.
 
 ## Quick start
 
@@ -38,6 +38,7 @@ The API exposes:
 - `GET /api/health/`
 - `GET /api/items/`
 - `POST /api/items/`
+- `DELETE /api/items/<id>/`
 - `GET /api/brands/`
 - `GET /api/categories/`
 - `GET /api/colors/`
@@ -84,7 +85,7 @@ When running the Expo app on a **physical iOS device**, use a **stable HTTPS tun
 
 5. Restart the backend and Expo after changing `.env`.
 6. Start Expo with `npm run mobile:start`, then open the app on the device.
-7. Use the iOS-style bottom tabs to open **Create item**, save the item, review it in **Items**, and check **Info** for the current configured API.
+7. Use the iOS-style bottom tabs to open **Create item**, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
 
 Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
 

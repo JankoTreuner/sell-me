@@ -40,6 +40,13 @@ class ItemListCreateView(generics.ListCreateAPIView):
     serializer_class = ItemSerializer
 
 
+class ItemDestroyView(generics.DestroyAPIView):
+    authentication_classes = []
+    permission_classes = []
+    queryset = Item.objects.all()
+    serializer_class = ItemSerializer
+
+
 class DistinctItemFieldListView(APIView):
     authentication_classes = []
     permission_classes = []

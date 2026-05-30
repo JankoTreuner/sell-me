@@ -5,6 +5,7 @@ from .views import (
     CategoryListView,
     ColorListView,
     HealthCheckView,
+    ItemDestroyView,
     ItemListCreateView,
     SizeListView,
     StorageLocationListView,
@@ -13,6 +14,7 @@ from .views import (
 urlpatterns = [
     path("health/", HealthCheckView.as_view(), name="health-check"),
     path("items/", ItemListCreateView.as_view(), name="item-list-create"),
+    path("items/<int:pk>/", ItemDestroyView.as_view(), name="item-destroy"),
     path("brands/", BrandListView.as_view(), name="brand-list"),
     path("categories/", CategoryListView.as_view(), name="category-list"),
     path("colors/", ColorListView.as_view(), name="color-list"),

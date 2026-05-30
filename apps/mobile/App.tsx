@@ -7,6 +7,7 @@ import { NavigationContainer, useNavigationContainerRef } from '@react-navigatio
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import {
   ActivityIndicator,
+  Alert,
   FlatList,
   Image,
   Pressable,
@@ -153,6 +154,7 @@ export default function App() {
   const [storageLocations, setStorageLocations] = useState<string[]>([]);
   const [isAddingStorageLocation, setIsAddingStorageLocation] = useState(false);
   const [newStorageLocationDraft, setNewStorageLocationDraft] = useState('');
+  const [deletingItemId, setDeletingItemId] = useState<number | null>(null);
 
   const loadItems = async () => {
     setItemsStatus({
@@ -232,6 +234,17 @@ export default function App() {
 
   const loadStorageLocations = async () => {
     await loadOptionValues(STORAGE_LOCATIONS_URL, setStorageLocations);
+  };
+
+  const refreshInventoryData = async () => {
+    await Promise.all([
+      loadItems(),
+      loadBrands(),
+      loadCategories(),
+      loadColors(),
+      loadSizes(),
+      loadStorageLocations(),
+    ]);
   };
 
   const pickImage = async (source: 'camera' | 'library') => {
@@ -364,14 +377,7 @@ export default function App() {
       if (navigationRef.isReady()) {
         navigationRef.navigate('Items');
       }
-      await Promise.all([
-        loadItems(),
-        loadBrands(),
-        loadCategories(),
-        loadColors(),
-        loadSizes(),
-        loadStorageLocations(),
-      ]);
+      await refreshInventoryData();
     } catch (error) {
       setSubmitStatus({
         state: 'error',
@@ -381,13 +387,78 @@ export default function App() {
     }
   };
 
+  const deleteItem = async (item: InventoryItem) => {
+    setDeletingItemId(item.id);
+    setItemsStatus({
+      state: 'loading',
+      message: `Deleting #${item.user_item_id}...`,
+    });
+
+    try {
+      const response = await fetch(`${ITEMS_URL}${item.id}/`, {
+        method: 'DELETE',
+      });
+
+      if (!response.ok) {
+        throw new Error(`Failed to delete item (status ${response.status}).`);
+      }
+
+      await refreshInventoryData();
+      setItemsStatus({
+        state: 'success',
+        message: `Item #${item.user_item_id} deleted.`,
+      });
+    } catch (error) {
+      setItemsStatus({
+        state: 'error',
+        message:
+          error instanceof Error ? error.message : 'Deleting the item failed unexpectedly.',
+      });
+    } finally {
+      setDeletingItemId(null);
+    }
+  };
+
+  const confirmDeleteItem = (item: InventoryItem) => {
+    Alert.alert(
+      `Delete #${item.user_item_id}?`,
+      'This cannot be undone.',
+      [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Delete',
+          style: 'destructive',
+          onPress: () => {
+            void deleteItem(item);
+          },
+        },
+      ],
+    );
+  };
+
   const renderItem = ({ item }: { item: InventoryItem }) => (
     <View style={styles.itemCard}>
       <Image source={{ uri: item.photo }} style={styles.itemImage} />
       <View style={styles.itemContent}>
         <View style={styles.itemHeader}>
           <Text style={styles.itemIdentifier}>#{item.user_item_id}</Text>
-          <Text style={styles.itemCondition}>{formatCondition(item.condition)}</Text>
+          <View style={styles.itemHeaderActions}>
+            <Text style={styles.itemCondition}>{formatCondition(item.condition)}</Text>
+            <Pressable
+              onPress={() => confirmDeleteItem(item)}
+              style={styles.deleteButton}
+              disabled={deletingItemId === item.id}
+            >
+              {deletingItemId === item.id ? (
+                <ActivityIndicator color="#b91c1c" size="small" />
+              ) : (
+                <Text style={styles.deleteButtonText}>Delete</Text>
+              )}
+            </Pressable>
+          </View>
         </View>
         <Text style={styles.itemMeta}>Category: {item.category || 'Not set'}</Text>
         <Text style={styles.itemMeta}>Brand: {item.brand || 'Not set'}</Text>
@@ -752,7 +823,7 @@ export default function App() {
         data={items}
         keyExtractor={(item) => String(item.id)}
         renderItem={renderItem}
-        onRefresh={() => void loadItems()}
+        onRefresh={() => void refreshInventoryData()}
         refreshing={itemsStatus.state === 'loading'}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
@@ -1071,7 +1142,12 @@ const styles = StyleSheet.create({
   itemHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
+    alignItems: 'flex-start',
     gap: 12,
+  },
+  itemHeaderActions: {
+    alignItems: 'flex-end',
+    gap: 8,
   },
   itemIdentifier: {
     color: '#2563eb',
@@ -1081,6 +1157,20 @@ const styles = StyleSheet.create({
   },
   itemCondition: {
     color: '#2563eb',
+    fontWeight: '700',
+  },
+  deleteButton: {
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: '#fecaca',
+    backgroundColor: '#fef2f2',
+    minWidth: 74,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    alignItems: 'center',
+  },
+  deleteButtonText: {
+    color: '#b91c1c',
     fontWeight: '700',
   },
   itemMeta: {
