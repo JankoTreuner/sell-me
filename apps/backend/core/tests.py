@@ -106,6 +106,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(len(response.json()), 1)
         payload = response.json()[0]
         self.assertEqual(payload["id"], item.id)
+        self.assertEqual(payload["user_item_id"], item.id)
         self.assertEqual(payload["name"], "Tent")
         self.assertEqual(payload["category"], "Camping")
         self.assertEqual(payload["condition"], Item.Condition.GOOD)
@@ -128,6 +129,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(Item.objects.count(), 1)
         item = Item.objects.get()
+        self.assertEqual(response.json()["user_item_id"], item.id)
         self.assertEqual(item.name, "Skateboard")
         self.assertEqual(item.category, "Sports")
         self.assertEqual(item.condition, Item.Condition.FAIR)
@@ -144,6 +146,7 @@ class ItemApiTests(TestCase):
         self.assertEqual(response.status_code, 201)
         self.assertEqual(Item.objects.count(), 1)
         item = Item.objects.get()
+        self.assertEqual(response.json()["user_item_id"], item.id)
         self.assertEqual(item.name, "")
         self.assertEqual(item.category, "")
         self.assertEqual(item.condition, "")

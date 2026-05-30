@@ -4,10 +4,13 @@ from .models import Item
 
 
 class ItemSerializer(serializers.ModelSerializer):
+    user_item_id = serializers.IntegerField(source="id", read_only=True)
+
     class Meta:
         model = Item
         fields = [
             "id",
+            "user_item_id",
             "name",
             "category",
             "condition",
@@ -16,4 +19,4 @@ class ItemSerializer(serializers.ModelSerializer):
             "photo",
             "created_at",
         ]
-        read_only_fields = ["id", "created_at"]
+        read_only_fields = ["id", "user_item_id", "created_at"]

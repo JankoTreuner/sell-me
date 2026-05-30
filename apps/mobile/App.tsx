@@ -39,6 +39,7 @@ type StatusState = {
 
 type InventoryItem = {
   id: number;
+  user_item_id: number;
   name: string;
   category: string;
   condition: string;
@@ -338,7 +339,10 @@ export default function App() {
       <Image source={{ uri: item.photo }} style={styles.itemImage} />
       <View style={styles.itemContent}>
         <View style={styles.itemHeader}>
-          <Text style={styles.itemTitle}>{item.name || 'Untitled item'}</Text>
+          <View style={styles.itemTitleBlock}>
+            <Text style={styles.itemIdentifier}>#{item.user_item_id}</Text>
+            <Text style={styles.itemTitle}>{item.name || 'Untitled item'}</Text>
+          </View>
           <Text style={styles.itemCondition}>{formatCondition(item.condition)}</Text>
         </View>
         <Text style={styles.itemMeta}>Category: {item.category || 'Not set'}</Text>
@@ -996,8 +1000,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
-  itemTitle: {
+  itemTitleBlock: {
     flex: 1,
+    gap: 2,
+  },
+  itemIdentifier: {
+    color: '#2563eb',
+    fontSize: 13,
+    fontWeight: '700',
+  },
+  itemTitle: {
     fontSize: 18,
     fontWeight: '700',
     color: '#0f172a',
