@@ -29,6 +29,7 @@ type Condition = '' | 'new' | 'good' | 'fair' | 'poor';
 type RootTabParamList = {
   Items: undefined;
   Create: undefined;
+  Info: undefined;
 };
 
 type StatusState = {
@@ -403,10 +404,15 @@ export default function App() {
     </View>
   );
 
+  const renderInfoScreen = () => (
+    <SafeAreaView style={styles.container}>
+      <ScrollView contentContainerStyle={styles.scrollContent}>{renderHeaderCard()}</ScrollView>
+    </SafeAreaView>
+  );
+
   const renderCreateScreen = () => (
     <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        {renderHeaderCard()}
         <View style={styles.card}>
             <Text style={styles.sectionTitle}>Item photo</Text>
             {selectedAsset ? (
@@ -673,36 +679,33 @@ export default function App() {
         refreshing={itemsStatus.state === 'loading'}
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={
-          <>
-            {renderHeaderCard()}
-            <View style={styles.card}>
-              <View style={styles.listHeader}>
-                <Text style={styles.sectionTitle}>Inventorised items</Text>
-                <Pressable
-                  onPress={() => {
-                    if (navigationRef.isReady()) {
-                      navigationRef.navigate('Create');
-                    }
-                  }}
-                  style={styles.inlinePrimaryButton}
-                >
-                  <Text style={styles.inlinePrimaryButtonText}>Add item</Text>
-                </Pressable>
-              </View>
-              <View style={styles.statusRow}>
-                {itemsStatus.state === 'loading' ? <ActivityIndicator color="#2563eb" /> : null}
-                <Text
-                  style={[
-                    styles.statusText,
-                    itemsStatus.state === 'error' ? styles.errorText : null,
-                    itemsStatus.state === 'success' ? styles.successText : null,
-                  ]}
-                >
-                  {itemsStatus.message}
-                </Text>
-              </View>
+          <View style={styles.card}>
+            <View style={styles.listHeader}>
+              <Text style={styles.sectionTitle}>Inventorised items</Text>
+              <Pressable
+                onPress={() => {
+                  if (navigationRef.isReady()) {
+                    navigationRef.navigate('Create');
+                  }
+                }}
+                style={styles.inlinePrimaryButton}
+              >
+                <Text style={styles.inlinePrimaryButtonText}>Add item</Text>
+              </Pressable>
             </View>
-          </>
+            <View style={styles.statusRow}>
+              {itemsStatus.state === 'loading' ? <ActivityIndicator color="#2563eb" /> : null}
+              <Text
+                style={[
+                  styles.statusText,
+                  itemsStatus.state === 'error' ? styles.errorText : null,
+                  itemsStatus.state === 'success' ? styles.successText : null,
+                ]}
+              >
+                {itemsStatus.message}
+              </Text>
+            </View>
+          </View>
         }
         ListEmptyComponent={
           itemsStatus.state === 'loading' ? null : (
@@ -732,9 +735,13 @@ export default function App() {
                 ? focused
                   ? 'list'
                   : 'list-outline'
-                : focused
-                  ? 'add-circle'
-                  : 'add-circle-outline';
+                : route.name === 'Create'
+                  ? focused
+                    ? 'add-circle'
+                    : 'add-circle-outline'
+                  : focused
+                    ? 'information-circle'
+                    : 'information-circle-outline';
 
             return <Ionicons name={iconName} size={size} color={color} />;
           },
@@ -745,6 +752,9 @@ export default function App() {
         </Tab.Screen>
         <Tab.Screen name="Create" options={{ title: 'Create item' }}>
           {renderCreateScreen}
+        </Tab.Screen>
+        <Tab.Screen name="Info" options={{ title: 'Info' }}>
+          {renderInfoScreen}
         </Tab.Screen>
       </Tab.Navigator>
       <StatusBar style="auto" />
