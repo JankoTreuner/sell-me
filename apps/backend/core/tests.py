@@ -1,5 +1,6 @@
 import io
 import tempfile
+from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
@@ -168,3 +169,47 @@ class ItemApiTests(TestCase):
 
         self.assertEqual(response.status_code, 204)
         self.assertFalse(Item.objects.filter(id=item.id).exists())
+
+    @override_settings(ITEM_SUGGESTIONS_AI_ENABLED=False)
+    def test_item_suggestion_returns_service_unavailable_when_ai_is_disabled(self):
+        response = self.client.post(
+            "/api/items/suggest/",
+            data={"photo": make_test_image("suggest-unavailable.jpg")},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.json()["detail"],
+            "AI suggestions are not configured on the backend. Set "
+            "ITEM_SUGGESTIONS_AI_API_KEY and ITEM_SUGGESTIONS_AI_MODEL to enable them.",
+        )
+
+    @override_settings(ITEM_SUGGESTIONS_AI_ENABLED=True)
+    @patch(
+        "core.views.suggest_item_details",
+        return_value={
+            "brand": "Patagonia",
+            "color": "Blue",
+            "category": "Jacket",
+            "condition": Item.Condition.GOOD,
+            "size": "M",
+        },
+    )
+    def test_item_suggestion_returns_ai_suggestions(self, suggest_item_details_mock):
+        response = self.client.post(
+            "/api/items/suggest/",
+            data={"photo": make_test_image("suggest-success.jpg")},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json(),
+            {
+                "brand": "Patagonia",
+                "color": "Blue",
+                "category": "Jacket",
+                "condition": Item.Condition.GOOD,
+                "size": "M",
+            },
+        )
+        self.assertTrue(suggest_item_details_mock.called)

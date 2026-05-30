@@ -22,6 +22,13 @@ def env_list(name: str, default: list[str]) -> list[str]:
     return [item.strip() for item in value.split(",") if item.strip()]
 
 
+def env_int(name: str, default: int) -> int:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return int(value)
+
+
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "change-me")
 DEBUG = env_bool("DJANGO_DEBUG", True)
 ALLOWED_HOSTS = ["*"] if DEBUG else env_list("DJANGO_ALLOWED_HOSTS", ["127.0.0.1", "localhost"])
@@ -142,6 +149,19 @@ REST_FRAMEWORK = {
         ),
     ],
 }
+
+ITEM_SUGGESTIONS_AI_BASE_URL = os.getenv(
+    "ITEM_SUGGESTIONS_AI_BASE_URL",
+    "https://api.openai.com/v1",
+)
+ITEM_SUGGESTIONS_AI_MODEL = os.getenv("ITEM_SUGGESTIONS_AI_MODEL", "")
+ITEM_SUGGESTIONS_AI_API_KEY = os.getenv("ITEM_SUGGESTIONS_AI_API_KEY", "")
+ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int("ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS", 30)
+ITEM_SUGGESTIONS_AI_ENABLED = bool(
+    ITEM_SUGGESTIONS_AI_BASE_URL
+    and ITEM_SUGGESTIONS_AI_MODEL
+    and ITEM_SUGGESTIONS_AI_API_KEY
+)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

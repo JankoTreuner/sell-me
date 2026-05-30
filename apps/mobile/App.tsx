@@ -24,6 +24,7 @@ import {
   BRANDS_URL,
   CATEGORIES_URL,
   COLORS_URL,
+  ITEM_SUGGESTIONS_URL,
   ITEMS_URL,
   SIZES_URL,
   STORAGE_LOCATIONS_URL,
@@ -65,6 +66,14 @@ type ItemFormState = {
   storageLocation: string;
 };
 
+type ItemSuggestionResponse = {
+  brand?: string;
+  color?: string;
+  category?: string;
+  condition?: string;
+  size?: string;
+};
+
 const initialFormState: ItemFormState = {
   brand: '',
   color: '',
@@ -101,12 +110,14 @@ function getErrorMessage(payload: unknown, fallback: string) {
   }
 
   const entries = Object.entries(payload as Record<string, unknown>).flatMap(([key, value]) => {
+    const prefix = key === 'detail' ? '' : `${key.replaceAll('_', ' ')}: `;
+
     if (typeof value === 'string') {
-      return [`${key.replaceAll('_', ' ')}: ${value}`];
+      return [`${prefix}${value}`];
     }
 
     if (Array.isArray(value)) {
-      return value.map((entry) => `${key.replaceAll('_', ' ')}: ${String(entry)}`);
+      return value.map((entry) => `${prefix}${String(entry)}`);
     }
 
     return [];
@@ -155,6 +166,7 @@ export default function App() {
   const [isAddingStorageLocation, setIsAddingStorageLocation] = useState(false);
   const [newStorageLocationDraft, setNewStorageLocationDraft] = useState('');
   const [deletingItemId, setDeletingItemId] = useState<number | null>(null);
+  const [isSuggestingDetails, setIsSuggestingDetails] = useState(false);
 
   const loadItems = async () => {
     setItemsStatus({
@@ -384,6 +396,98 @@ export default function App() {
         message:
           error instanceof Error ? error.message : 'Saving the item failed unexpectedly.',
       });
+    }
+  };
+
+  const suggestItemDetails = async () => {
+    if (!selectedAsset) {
+      setSubmitStatus({
+        state: 'error',
+        message: 'Add a photo before requesting AI suggestions.',
+      });
+      return;
+    }
+
+    setIsSuggestingDetails(true);
+    setSubmitStatus({
+      state: 'loading',
+      message: 'Analyzing the photo for suggested details...',
+    });
+
+    const formData = new FormData();
+    formData.append(
+      'photo',
+      {
+        uri: selectedAsset.uri,
+        name: getAssetName(selectedAsset),
+        type: selectedAsset.mimeType ?? 'image/jpeg',
+      } as any,
+    );
+
+    try {
+      const response = await fetch(ITEM_SUGGESTIONS_URL, {
+        method: 'POST',
+        body: formData,
+      });
+      const payload = (await response.json()) as unknown;
+
+      if (!response.ok) {
+        throw new Error(
+          getErrorMessage(payload, `Failed to suggest item details (status ${response.status}).`),
+        );
+      }
+
+      const suggestion =
+        payload && typeof payload === 'object' ? (payload as ItemSuggestionResponse) : {};
+
+      setForm((current) => ({
+        ...current,
+        brand: typeof suggestion.brand === 'string' && suggestion.brand.trim() ? suggestion.brand : current.brand,
+        color: typeof suggestion.color === 'string' && suggestion.color.trim() ? suggestion.color : current.color,
+        size: typeof suggestion.size === 'string' && suggestion.size.trim() ? suggestion.size : current.size,
+        category:
+          typeof suggestion.category === 'string' && suggestion.category.trim()
+            ? suggestion.category
+            : current.category,
+        condition:
+          suggestion.condition === 'new' ||
+          suggestion.condition === 'good' ||
+          suggestion.condition === 'fair' ||
+          suggestion.condition === 'poor'
+            ? suggestion.condition
+            : current.condition,
+      }));
+
+      const updatedFields = [
+        typeof suggestion.brand === 'string' && suggestion.brand.trim() ? 'brand' : null,
+        typeof suggestion.color === 'string' && suggestion.color.trim() ? 'color' : null,
+        typeof suggestion.size === 'string' && suggestion.size.trim() ? 'size' : null,
+        typeof suggestion.category === 'string' && suggestion.category.trim() ? 'category' : null,
+        suggestion.condition === 'new' ||
+        suggestion.condition === 'good' ||
+        suggestion.condition === 'fair' ||
+        suggestion.condition === 'poor'
+          ? 'condition'
+          : null,
+      ].filter((value): value is string => Boolean(value));
+
+      setSubmitStatus({
+        state: 'success',
+        message:
+          updatedFields.length > 0
+            ? `AI suggested ${updatedFields.join(', ')}. Review and adjust before saving.`
+            : 'AI could not confidently suggest details from that photo.',
+      });
+    } catch (error) {
+      setSubmitStatus({
+        state: 'error',
+        message:
+          error instanceof Error
+            ? error.message
+            : 'Requesting AI suggestions failed unexpectedly.',
+      });
+    } finally {
+      setIsSuggestingDetails(false);
     }
   };
 
@@ -651,6 +755,22 @@ export default function App() {
                 <Text style={styles.secondaryButtonText}>Choose photo</Text>
               </Pressable>
             </View>
+            {selectedAsset ? (
+              <Pressable
+                style={[styles.secondaryButton, styles.suggestionButton]}
+                onPress={() => void suggestItemDetails()}
+                disabled={isSuggestingDetails}
+              >
+                {isSuggestingDetails ? (
+                  <ActivityIndicator color="#2563eb" />
+                ) : (
+                  <Text style={styles.secondaryButtonText}>Suggest details (AI)</Text>
+                )}
+              </Pressable>
+            ) : null}
+            <Text style={styles.fieldHint}>
+              AI suggestions are optional and only fill fields you can still review and change.
+            </Text>
 
             <Text style={styles.sectionTitle}>Item details</Text>
             {renderSelectableField({
@@ -1010,6 +1130,9 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     alignItems: 'center',
     backgroundColor: '#ffffff',
+  },
+  suggestionButton: {
+    flex: 0,
   },
   secondaryButtonText: {
     fontSize: 15,

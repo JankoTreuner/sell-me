@@ -3,6 +3,11 @@ from rest_framework import generics, parsers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from .ai import (
+    ItemSuggestionError,
+    ItemSuggestionUnavailableError,
+    suggest_item_details,
+)
 from .models import Item
 from .serializers import ItemSerializer
 
@@ -45,6 +50,26 @@ class ItemDestroyView(generics.DestroyAPIView):
     permission_classes = []
     queryset = Item.objects.all()
     serializer_class = ItemSerializer
+
+
+class ItemSuggestionView(APIView):
+    authentication_classes = []
+    parser_classes = [parsers.MultiPartParser, parsers.FormParser]
+    permission_classes = []
+
+    def post(self, request):
+        photo = request.FILES.get("photo")
+        if photo is None:
+            return Response({"photo": ["This field is required."]}, status=400)
+
+        try:
+            suggestions = suggest_item_details(photo)
+        except ItemSuggestionUnavailableError as exc:
+            return Response({"detail": str(exc)}, status=503)
+        except ItemSuggestionError as exc:
+            return Response({"detail": str(exc)}, status=502)
+
+        return Response(suggestions)
 
 
 class DistinctItemFieldListView(APIView):

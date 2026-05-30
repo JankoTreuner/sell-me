@@ -38,6 +38,7 @@ The API exposes:
 - `GET /api/health/`
 - `GET /api/items/`
 - `POST /api/items/`
+- `POST /api/items/suggest/`
 - `DELETE /api/items/<id>/`
 - `GET /api/brands/`
 - `GET /api/categories/`
@@ -46,6 +47,13 @@ The API exposes:
 - `GET /api/storage-locations/`
 
 Uploaded item photos are stored under `apps/backend/media/` in development.
+
+Optional AI suggestions are available for brand, color, size, category, and condition when the backend is configured with an OpenAI-compatible vision model via:
+
+- `ITEM_SUGGESTIONS_AI_BASE_URL`
+- `ITEM_SUGGESTIONS_AI_MODEL`
+- `ITEM_SUGGESTIONS_AI_API_KEY`
+- `ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS`
 
 ### Mobile
 
@@ -85,7 +93,7 @@ When running the Expo app on a **physical iOS device**, use a **stable HTTPS tun
 
 5. Restart the backend and Expo after changing `.env`.
 6. Start Expo with `npm run mobile:start`, then open the app on the device.
-7. Use the iOS-style bottom tabs to open **Create item**, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
+7. Use the iOS-style bottom tabs to open **Create item**, optionally tap **Suggest details (AI)** after selecting a photo, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
 
 Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
 
@@ -112,6 +120,8 @@ Each item currently stores:
 - optional storage information, chosen from existing values or added via `+`
 
 Only the photo is required when creating an item.
+
+After selecting a photo, the app can optionally ask the backend for AI suggestions for brand, color, size, category, and condition. Suggested values are never auto-saved: you can review and change everything before saving the item.
 
 Categories behave like tags in the mobile app: you can tap an existing category chip or add a new one via `+`.
 
