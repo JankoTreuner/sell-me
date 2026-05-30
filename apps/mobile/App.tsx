@@ -115,6 +115,8 @@ export default function App() {
   const [form, setForm] = useState<ItemFormState>(initialFormState);
   const [selectedAsset, setSelectedAsset] = useState<ImagePickerAsset | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
+  const [isAddingCategory, setIsAddingCategory] = useState(false);
+  const [newCategoryDraft, setNewCategoryDraft] = useState('');
 
   const loadItems = async () => {
     setItemsStatus({
@@ -275,6 +277,8 @@ export default function App() {
 
       setForm(initialFormState);
       setSelectedAsset(null);
+      setIsAddingCategory(false);
+      setNewCategoryDraft('');
       setSubmitStatus({
         state: 'success',
         message: 'Item saved successfully.',
@@ -308,15 +312,26 @@ export default function App() {
     </View>
   );
 
-  const normalizedCategoryInput = form.category.trim().toLowerCase();
-  const filteredCategories = categories.filter((category) =>
-    normalizedCategoryInput
-      ? category.toLowerCase().includes(normalizedCategoryInput)
-      : true,
-  );
-  const hasExactCategoryMatch = categories.some(
-    (category) => category.toLowerCase() === normalizedCategoryInput,
-  );
+  const normalizedSelectedCategory = form.category.trim().toLowerCase();
+  const categoryOptions = [
+    ...categories,
+    ...(form.category.trim() &&
+    !categories.some((category) => category.toLowerCase() === normalizedSelectedCategory)
+      ? [form.category.trim()]
+      : []),
+  ];
+
+  const addCategoryToForm = () => {
+    const trimmedCategory = newCategoryDraft.trim();
+
+    if (!trimmedCategory) {
+      return;
+    }
+
+    setForm((current) => ({ ...current, category: trimmedCategory }));
+    setNewCategoryDraft('');
+    setIsAddingCategory(false);
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -381,44 +396,89 @@ export default function App() {
             />
 
             <Text style={styles.inputLabel}>Category</Text>
-            <TextInput
-              value={form.category}
-              onChangeText={(value) => setForm((current) => ({ ...current, category: value }))}
-              placeholder="Outdoor gear or tap an existing tag"
-              style={styles.input}
-            />
-            {form.category.trim() && !hasExactCategoryMatch ? (
-              <Text style={styles.fieldHint}>New tag: "{form.category.trim()}"</Text>
-            ) : null}
-            {filteredCategories.length > 0 ? (
-              <View style={styles.categoryTags}>
-                {filteredCategories.map((category) => {
-                  const isSelected = form.category.trim().toLowerCase() === category.toLowerCase();
+            <View style={styles.conditionRow}>
+              <Pressable
+                onPress={() => {
+                  setForm((current) => ({ ...current, category: '' }));
+                  setIsAddingCategory(false);
+                  setNewCategoryDraft('');
+                }}
+                style={[
+                  styles.conditionChip,
+                  !form.category ? styles.conditionChipActive : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.conditionChipText,
+                    !form.category ? styles.conditionChipTextActive : null,
+                  ]}
+                >
+                  Not set
+                </Text>
+              </Pressable>
+              {categoryOptions.map((category) => {
+                const isSelected = normalizedSelectedCategory === category.toLowerCase();
 
-                  return (
-                    <Pressable
-                      key={category}
-                      onPress={() => setForm((current) => ({ ...current, category }))}
+                return (
+                  <Pressable
+                    key={category}
+                    onPress={() => {
+                      setForm((current) => ({ ...current, category }));
+                      setIsAddingCategory(false);
+                      setNewCategoryDraft('');
+                    }}
+                    style={[
+                      styles.conditionChip,
+                      isSelected ? styles.conditionChipActive : null,
+                    ]}
+                  >
+                    <Text
                       style={[
-                        styles.categoryTag,
-                        isSelected ? styles.categoryTagActive : null,
+                        styles.conditionChipText,
+                        isSelected ? styles.conditionChipTextActive : null,
                       ]}
                     >
-                      <Text
-                        style={[
-                          styles.categoryTagText,
-                          isSelected ? styles.categoryTagTextActive : null,
-                        ]}
-                      >
-                        {category}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
+                      {category}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+              <Pressable
+                onPress={() => setIsAddingCategory((current) => !current)}
+                style={[
+                  styles.conditionChip,
+                  isAddingCategory ? styles.conditionChipActive : null,
+                ]}
+              >
+                <Text
+                  style={[
+                    styles.conditionChipText,
+                    isAddingCategory ? styles.conditionChipTextActive : null,
+                  ]}
+                >
+                  +
+                </Text>
+              </Pressable>
+            </View>
+            {isAddingCategory ? (
+              <View style={styles.addCategoryRow}>
+                <TextInput
+                  value={newCategoryDraft}
+                  onChangeText={setNewCategoryDraft}
+                  placeholder="Add category tag"
+                  style={[styles.input, styles.addCategoryInput]}
+                  onSubmitEditing={addCategoryToForm}
+                  returnKeyType="done"
+                />
+                <Pressable style={styles.inlinePrimaryButton} onPress={addCategoryToForm}>
+                  <Text style={styles.inlinePrimaryButtonText}>Add</Text>
+                </Pressable>
               </View>
-            ) : (
+            ) : null}
+            {categories.length === 0 ? (
               <Text style={styles.fieldHint}>No saved category tags yet.</Text>
-            )}
+            ) : null}
 
             <Text style={styles.inputLabel}>Condition</Text>
             <View style={styles.conditionRow}>
@@ -688,34 +748,20 @@ const styles = StyleSheet.create({
     color: '#64748b',
     lineHeight: 20,
   },
-  categoryTags: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-  },
-  categoryTag: {
-    borderRadius: 999,
-    borderWidth: 1,
-    borderColor: '#cbd5e1',
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    backgroundColor: '#ffffff',
-  },
-  categoryTagActive: {
-    borderColor: '#2563eb',
-    backgroundColor: '#dbeafe',
-  },
-  categoryTagText: {
-    color: '#334155',
-    fontWeight: '600',
-  },
-  categoryTagTextActive: {
-    color: '#1d4ed8',
-  },
   conditionRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 10,
+  },
+  addCategoryRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginTop: 12,
+  },
+  addCategoryInput: {
+    flex: 1,
+    marginBottom: 0,
   },
   conditionChip: {
     borderRadius: 999,

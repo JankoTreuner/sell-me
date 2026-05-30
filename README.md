@@ -98,14 +98,14 @@ Each item currently stores:
 
 - one photo
 - optional name
-- optional category, with tag-style reuse of existing categories
+- optional category, chosen like a tag from existing values or added via `+`
 - optional condition (`new`, `good`, `fair`, `poor`)
 - optional notes
 - optional storage information
 
 Only the photo is required when creating an item.
 
-Categories behave like tags in the mobile app: you can tap an existing category suggestion or type a new one.
+Categories behave like tags in the mobile app: you can tap an existing category chip or add a new one via `+`.
 
 ## Useful commands
 
