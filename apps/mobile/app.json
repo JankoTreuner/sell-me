@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "sell-me",
-    "slug": "sell-me-mobile",
+    "slug": "sell-me",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
