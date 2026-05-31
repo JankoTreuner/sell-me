@@ -1,12 +1,16 @@
 import io
+import json
 import tempfile
+from urllib import error
 from unittest.mock import patch
 
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from django.test import override_settings
 from PIL import Image
 
+from .ebay import EbayPriceEstimateRateLimitError, estimate_item_price
 from .models import Item
 
 
@@ -33,6 +37,129 @@ def make_test_image(name: str = "item.jpg") -> SimpleUploadedFile:
     image.save(buffer, format="JPEG")
     buffer.seek(0)
     return SimpleUploadedFile(name, buffer.read(), content_type="image/jpeg")
+
+
+class FakeHttpResponse:
+    def __init__(self, payload):
+        self.payload = payload
+
+    def read(self):
+        return json.dumps(self.payload).encode("utf-8")
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        return False
+
+
+@override_settings(
+    EBAY_API_BASE_URL="https://api.ebay.com",
+    EBAY_PRICE_ESTIMATION_CLIENT_ID="client-id",
+    EBAY_PRICE_ESTIMATION_CLIENT_SECRET="client-secret",
+    EBAY_PRICE_ESTIMATION_ENABLED=True,
+    EBAY_PRICE_ESTIMATION_SOURCE="active_listings",
+    EBAY_PRICE_ESTIMATION_SCOPE="https://api.ebay.com/oauth/api_scope",
+    EBAY_PRICE_ESTIMATION_MARKETPLACE="EBAY_US",
+    EBAY_PRICE_ESTIMATION_SAMPLE_SIZE=10,
+    EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS=7,
+)
+class EbayPriceEstimateTests(SimpleTestCase):
+    def setUp(self):
+        super().setUp()
+        cache.clear()
+
+    @patch("core.ebay.request.urlopen")
+    def test_estimate_item_price_caches_the_ebay_access_token(self, urlopen_mock):
+        search_payload = {
+            "itemSummaries": [
+                {"price": {"value": "100.00", "currency": "USD"}},
+                {"price": {"value": "110.00", "currency": "USD"}},
+                {"price": {"value": "120.00", "currency": "USD"}},
+                {"price": {"value": "130.00", "currency": "USD"}},
+                {"price": {"value": "140.00", "currency": "USD"}},
+                {"price": {"value": "150.00", "currency": "USD"}},
+                {"price": {"value": "160.00", "currency": "USD"}},
+                {"price": {"value": "170.00", "currency": "USD"}},
+                {"price": {"value": "180.00", "currency": "USD"}},
+                {"price": {"value": "190.00", "currency": "USD"}},
+            ]
+        }
+        urlopen_mock.side_effect = [
+            FakeHttpResponse({"access_token": "ebay-access-token", "expires_in": 7200}),
+            FakeHttpResponse(search_payload),
+            FakeHttpResponse(search_payload),
+        ]
+
+        first_estimate = estimate_item_price(
+            {"brand": "MSR", "category": "Tent", "condition": Item.Condition.GOOD}
+        )
+        second_estimate = estimate_item_price(
+            {"brand": "MSR", "category": "Tent", "condition": Item.Condition.GOOD}
+        )
+
+        self.assertTrue(first_estimate["estimate_found"])
+        self.assertTrue(second_estimate["estimate_found"])
+        self.assertEqual(urlopen_mock.call_count, 3)
+        self.assertEqual(first_estimate["estimated_low"], "100.00")
+        self.assertEqual(first_estimate["estimated_high"], "180.00")
+
+    @patch("core.ebay.request.urlopen")
+    def test_estimate_item_price_returns_no_data_payload_when_no_matches_exist(
+        self,
+        urlopen_mock,
+    ):
+        token_response = FakeHttpResponse(
+            {"access_token": "ebay-access-token", "expires_in": 7200}
+        )
+
+        def side_effect(request_object, timeout):
+            if request_object.full_url.endswith("/identity/v1/oauth2/token"):
+                return token_response
+            return FakeHttpResponse({"itemSummaries": []})
+
+        urlopen_mock.side_effect = side_effect
+
+        estimate = estimate_item_price(
+            {"brand": "Patagonia", "category": "Jacket", "condition": Item.Condition.GOOD}
+        )
+
+        self.assertFalse(estimate["estimate_found"])
+        self.assertEqual(
+            estimate["detail"],
+            "No comparable eBay listings were found for the current item details.",
+        )
+        self.assertGreater(len(estimate["query_attempts"]), 0)
+
+    @patch("core.ebay.request.urlopen")
+    def test_estimate_item_price_surfaces_ebay_rate_limits(self, urlopen_mock):
+        token_response = FakeHttpResponse(
+            {"access_token": "ebay-access-token", "expires_in": 7200}
+        )
+        rate_limited_payload = io.BytesIO(
+            json.dumps({"errors": [{"message": "Rate limit exceeded"}]}).encode("utf-8")
+        )
+
+        def side_effect(request_object, timeout):
+            if request_object.full_url.endswith("/identity/v1/oauth2/token"):
+                return token_response
+            raise error.HTTPError(
+                request_object.full_url,
+                429,
+                "Too Many Requests",
+                hdrs=None,
+                fp=rate_limited_payload,
+            )
+
+        urlopen_mock.side_effect = side_effect
+
+        with self.assertRaisesMessage(
+            EbayPriceEstimateRateLimitError,
+            "eBay rate-limited the price estimation request. Try again shortly.",
+        ):
+            estimate_item_price(
+                {"brand": "Patagonia", "category": "Jacket", "condition": Item.Condition.GOOD}
+            )
 
 
 @override_settings(MEDIA_ROOT=TEMP_MEDIA_ROOT, API_AUTH_TOKEN="test-api-token")
@@ -219,6 +346,75 @@ class ItemApiTests(TestCase):
             },
         )
         self.assertTrue(suggest_item_details_mock.called)
+
+    @override_settings(EBAY_PRICE_ESTIMATION_ENABLED=False)
+    def test_item_price_estimate_returns_service_unavailable_when_ebay_is_disabled(self):
+        response = self.client.generic(
+            "POST",
+            "/api/items/estimate-price/",
+            json.dumps({"brand": "Patagonia", "category": "Jacket"}),
+            content_type="application/json",
+            **self.auth_headers,
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(
+            response.json()["detail"],
+            "eBay price estimation is not configured on the backend. Set "
+            "EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET to enable it.",
+        )
+
+    def test_item_price_estimate_requires_brand_or_category(self):
+        response = self.client.generic(
+            "POST",
+            "/api/items/estimate-price/",
+            json.dumps({"color": "Black", "size": "M"}),
+            content_type="application/json",
+            **self.auth_headers,
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(
+            response.json()["detail"],
+            "Add at least a brand or category before requesting a price estimate.",
+        )
+
+    @override_settings(EBAY_PRICE_ESTIMATION_ENABLED=True)
+    @patch(
+        "core.views.estimate_item_price",
+        return_value={
+            "estimate_found": True,
+            "query": "Patagonia, Jacket",
+            "query_attempts": ["Patagonia, Jacket"],
+            "price_source": "active_listings",
+            "price_source_label": "Current eBay asking prices",
+            "currency": "USD",
+            "estimated_low": "85.00",
+            "estimated_high": "140.00",
+            "sample_size": 12,
+            "condition_filter_applied": True,
+            "detail": "Based on 12 current eBay listings. Asking prices can differ from final sale prices.",
+        },
+    )
+    def test_item_price_estimate_returns_price_range(self, estimate_item_price_mock):
+        response = self.client.generic(
+            "POST",
+            "/api/items/estimate-price/",
+            json.dumps(
+                {
+                    "brand": "Patagonia",
+                    "category": "Jacket",
+                    "condition": Item.Condition.GOOD,
+                }
+            ),
+            content_type="application/json",
+            **self.auth_headers,
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["estimated_low"], "85.00")
+        self.assertEqual(response.json()["estimated_high"], "140.00")
+        self.assertTrue(estimate_item_price_mock.called)
 
     def test_item_list_rejects_missing_authentication(self):
         response = self.client.get("/api/items/")

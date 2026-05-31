@@ -176,6 +176,36 @@ ITEM_SUGGESTIONS_AI_ENABLED = bool(
     and ITEM_SUGGESTIONS_AI_MODEL
     and ITEM_SUGGESTIONS_AI_API_KEY
 )
+EBAY_API_BASE_URL = os.getenv("EBAY_API_BASE_URL", "https://api.ebay.com")
+EBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv("EBAY_PRICE_ESTIMATION_CLIENT_ID", "")
+EBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(
+    "EBAY_PRICE_ESTIMATION_CLIENT_SECRET",
+    "",
+)
+EBAY_PRICE_ESTIMATION_SOURCE = os.getenv(
+    "EBAY_PRICE_ESTIMATION_SOURCE",
+    "active_listings",
+).strip().lower()
+EBAY_PRICE_ESTIMATION_SCOPE = os.getenv(
+    "EBAY_PRICE_ESTIMATION_SCOPE",
+    (
+        "https://api.ebay.com/oauth/api_scope/buy.marketplace.insights"
+        if EBAY_PRICE_ESTIMATION_SOURCE == "sold_items"
+        else "https://api.ebay.com/oauth/api_scope"
+    ),
+)
+EBAY_PRICE_ESTIMATION_MARKETPLACE = os.getenv(
+    "EBAY_PRICE_ESTIMATION_MARKETPLACE",
+    "EBAY_US",
+)
+EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS = env_int(
+    "EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS",
+    7,
+)
+EBAY_PRICE_ESTIMATION_SAMPLE_SIZE = env_int("EBAY_PRICE_ESTIMATION_SAMPLE_SIZE", 30)
+EBAY_PRICE_ESTIMATION_ENABLED = bool(
+    EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET
+)
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

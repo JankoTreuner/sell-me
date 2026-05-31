@@ -11,6 +11,7 @@ export const API_AUTH_TOKEN = configuredApiToken || '';
 
 export const HEALTHCHECK_URL = `${API_BASE_URL}/health/`;
 export const ITEMS_URL = `${API_BASE_URL}/items/`;
+export const ITEM_PRICE_ESTIMATION_URL = `${ITEMS_URL}estimate-price/`;
 export const ITEM_SUGGESTIONS_URL = `${ITEMS_URL}suggest/`;
 export const BRANDS_URL = `${API_BASE_URL}/brands/`;
 export const CATEGORIES_URL = `${API_BASE_URL}/categories/`;

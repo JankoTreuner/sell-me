@@ -8,8 +8,15 @@ from .ai import (
     ItemSuggestionUnavailableError,
     suggest_item_details,
 )
+from .ebay import (
+    EbayPriceEstimateError,
+    EbayPriceEstimateInputError,
+    EbayPriceEstimateRateLimitError,
+    EbayPriceEstimateUnavailableError,
+    estimate_item_price,
+)
 from .models import Item
-from .serializers import ItemSerializer
+from .serializers import ItemPriceEstimateRequestSerializer, ItemSerializer
 
 
 def get_distinct_item_values(field_name):
@@ -64,6 +71,25 @@ class ItemSuggestionView(APIView):
             return Response({"detail": str(exc)}, status=502)
 
         return Response(suggestions)
+
+
+class ItemPriceEstimateView(APIView):
+    def post(self, request):
+        serializer = ItemPriceEstimateRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            estimate = estimate_item_price(serializer.validated_data)
+        except EbayPriceEstimateUnavailableError as exc:
+            return Response({"detail": str(exc)}, status=503)
+        except EbayPriceEstimateInputError as exc:
+            return Response({"detail": str(exc)}, status=400)
+        except EbayPriceEstimateRateLimitError as exc:
+            return Response({"detail": str(exc)}, status=503)
+        except EbayPriceEstimateError as exc:
+            return Response({"detail": str(exc)}, status=502)
+
+        return Response(estimate)
 
 
 class DistinctItemFieldListView(APIView):

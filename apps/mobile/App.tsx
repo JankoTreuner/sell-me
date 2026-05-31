@@ -26,7 +26,7 @@ import {
   CATEGORIES_URL,
   COLORS_URL,
   fetchApi,
-  getApiRequestInit,
+  ITEM_PRICE_ESTIMATION_URL,
   ITEM_SUGGESTIONS_URL,
   ITEMS_URL,
   SIZES_URL,
@@ -77,6 +77,20 @@ type ItemSuggestionResponse = {
   size?: string;
 };
 
+type ItemPriceEstimateResponse = {
+  estimate_found: boolean;
+  query: string;
+  query_attempts: string[];
+  price_source: 'active_listings' | 'sold_items';
+  price_source_label: string;
+  currency: string;
+  estimated_low: string;
+  estimated_high: string;
+  sample_size: number;
+  condition_filter_applied: boolean;
+  detail: string;
+};
+
 const initialFormState: ItemFormState = {
   brand: '',
   color: '',
@@ -94,6 +108,11 @@ const conditionOptions: Array<{ value: Condition; label: string }> = [
   { value: 'fair', label: 'Fair' },
   { value: 'poor', label: 'Poor' },
 ];
+
+const initialPriceEstimateStatus: StatusState = {
+  state: 'idle',
+  message: 'Add at least a brand or category to estimate a price range from eBay.',
+};
 
 function formatCondition(condition: string) {
   if (!condition) {
@@ -146,6 +165,36 @@ function getRequestFailureMessage(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
 }
 
+function formatMoney(value: string, currency: string) {
+  const numericValue = Number(value);
+
+  if (!Number.isFinite(numericValue) || !currency) {
+    return value;
+  }
+
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: 2,
+    }).format(numericValue);
+  } catch {
+    return `${value} ${currency}`;
+  }
+}
+
+function formatPriceEstimateRange(estimate: ItemPriceEstimateResponse) {
+  return `${formatMoney(estimate.estimated_low, estimate.currency)} - ${formatMoney(estimate.estimated_high, estimate.currency)}`;
+}
+
+function formatEstimateAttempts(attempts: string[]) {
+  if (attempts.length <= 3) {
+    return attempts.join(' | ');
+  }
+
+  return `${attempts.slice(0, 3).join(' | ')} | ...`;
+}
+
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
 export default function App() {
@@ -180,6 +229,37 @@ export default function App() {
   const [newStorageLocationDraft, setNewStorageLocationDraft] = useState('');
   const [deletingItemId, setDeletingItemId] = useState<number | null>(null);
   const [isSuggestingDetails, setIsSuggestingDetails] = useState(false);
+  const [isEstimatingPrice, setIsEstimatingPrice] = useState(false);
+  const [priceEstimateStatus, setPriceEstimateStatus] =
+    useState<StatusState>(initialPriceEstimateStatus);
+  const [priceEstimate, setPriceEstimate] = useState<ItemPriceEstimateResponse | null>(null);
+  const [isPriceEstimateStale, setIsPriceEstimateStale] = useState(false);
+
+  const invalidatePriceEstimate = () => {
+    if (!priceEstimate) {
+      return;
+    }
+
+    setIsPriceEstimateStale(true);
+    setPriceEstimateStatus({
+      state: 'idle',
+      message: 'Item details changed. Refresh the eBay estimate to see an updated range.',
+    });
+  };
+
+  const setFormValue = <K extends keyof ItemFormState>(field: K, value: ItemFormState[K]) => {
+    if (
+      field === 'brand' ||
+      field === 'color' ||
+      field === 'size' ||
+      field === 'category' ||
+      field === 'condition'
+    ) {
+      invalidatePriceEstimate();
+    }
+
+    setForm((current) => ({ ...current, [field]: value }));
+  };
 
   const loadItems = async () => {
     setItemsStatus({
@@ -400,6 +480,9 @@ export default function App() {
 
       setForm(initialFormState);
       setSelectedAsset(null);
+      setPriceEstimate(null);
+      setIsPriceEstimateStale(false);
+      setPriceEstimateStatus(initialPriceEstimateStatus);
       setIsAddingBrand(false);
       setNewBrandDraft('');
       setIsAddingCategory(false);
@@ -467,36 +550,44 @@ export default function App() {
       const suggestion =
         payload && typeof payload === 'object' ? (payload as ItemSuggestionResponse) : {};
 
-      setForm((current) => ({
-        ...current,
-        brand: typeof suggestion.brand === 'string' && suggestion.brand.trim() ? suggestion.brand : current.brand,
-        color: typeof suggestion.color === 'string' && suggestion.color.trim() ? suggestion.color : current.color,
-        size: typeof suggestion.size === 'string' && suggestion.size.trim() ? suggestion.size : current.size,
-        category:
-          typeof suggestion.category === 'string' && suggestion.category.trim()
-            ? suggestion.category
-            : current.category,
-        condition:
-          suggestion.condition === 'new' ||
-          suggestion.condition === 'good' ||
-          suggestion.condition === 'fair' ||
-          suggestion.condition === 'poor'
-            ? suggestion.condition
-            : current.condition,
-      }));
-
-      const updatedFields = [
-        typeof suggestion.brand === 'string' && suggestion.brand.trim() ? 'brand' : null,
-        typeof suggestion.color === 'string' && suggestion.color.trim() ? 'color' : null,
-        typeof suggestion.size === 'string' && suggestion.size.trim() ? 'size' : null,
-        typeof suggestion.category === 'string' && suggestion.category.trim() ? 'category' : null,
+      const nextBrand =
+        typeof suggestion.brand === 'string' && suggestion.brand.trim() ? suggestion.brand : null;
+      const nextColor =
+        typeof suggestion.color === 'string' && suggestion.color.trim() ? suggestion.color : null;
+      const nextSize =
+        typeof suggestion.size === 'string' && suggestion.size.trim() ? suggestion.size : null;
+      const nextCategory =
+        typeof suggestion.category === 'string' && suggestion.category.trim()
+          ? suggestion.category
+          : null;
+      const nextCondition =
         suggestion.condition === 'new' ||
         suggestion.condition === 'good' ||
         suggestion.condition === 'fair' ||
         suggestion.condition === 'poor'
-          ? 'condition'
-          : null,
+          ? suggestion.condition
+          : null;
+
+      setForm((current) => ({
+        ...current,
+        brand: nextBrand ?? current.brand,
+        color: nextColor ?? current.color,
+        size: nextSize ?? current.size,
+        category: nextCategory ?? current.category,
+        condition: nextCondition ?? current.condition,
+      }));
+
+      const updatedFields = [
+        nextBrand ? 'brand' : null,
+        nextColor ? 'color' : null,
+        nextSize ? 'size' : null,
+        nextCategory ? 'category' : null,
+        nextCondition ? 'condition' : null,
       ].filter((value): value is string => Boolean(value));
+
+      if (updatedFields.length > 0) {
+        invalidatePriceEstimate();
+      }
 
       setSubmitStatus({
         state: 'success',
@@ -512,6 +603,72 @@ export default function App() {
       });
     } finally {
       setIsSuggestingDetails(false);
+    }
+  };
+
+  const estimateItemPrice = async () => {
+    const trimmedBrand = form.brand.trim();
+    const trimmedColor = form.color.trim();
+    const trimmedSize = form.size.trim();
+    const trimmedCategory = form.category.trim();
+
+    if (!trimmedBrand && !trimmedCategory) {
+      setPriceEstimateStatus({
+        state: 'error',
+        message: 'Add at least a brand or category before estimating a price range.',
+      });
+      return;
+    }
+
+    setIsEstimatingPrice(true);
+    setPriceEstimateStatus({
+      state: 'loading',
+      message: 'Searching eBay for similar listings...',
+    });
+
+    try {
+      const response = await fetchApi(ITEM_PRICE_ESTIMATION_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          brand: trimmedBrand,
+          color: trimmedColor,
+          size: trimmedSize,
+          category: trimmedCategory,
+          condition: form.condition,
+        }),
+      });
+      const payload = (await response.json()) as unknown;
+
+      if (!response.ok) {
+        throw new Error(
+          getErrorMessage(payload, `Failed to estimate price (status ${response.status}).`),
+        );
+      }
+
+      if (!payload || typeof payload !== 'object') {
+        throw new Error('The backend returned an invalid price estimate response.');
+      }
+
+      const nextEstimate = payload as ItemPriceEstimateResponse;
+      setPriceEstimate(nextEstimate);
+      setIsPriceEstimateStale(false);
+      setPriceEstimateStatus({
+        state: nextEstimate.estimate_found ? 'success' : 'error',
+        message: nextEstimate.detail,
+      });
+    } catch (error) {
+      setPriceEstimateStatus({
+        state: 'error',
+        message: getRequestFailureMessage(
+          error,
+          'Requesting a price estimate failed unexpectedly.',
+        ),
+      });
+    } finally {
+      setIsEstimatingPrice(false);
     }
   };
 
@@ -624,7 +781,7 @@ export default function App() {
       return;
     }
 
-    setForm((current) => ({ ...current, [formField]: trimmedValue }));
+    setFormValue(formField, trimmedValue);
     resetDraft();
     stopAdding();
   };
@@ -807,7 +964,7 @@ export default function App() {
               emptyMessage: 'No saved brands yet.',
               addPlaceholder: 'Add brand',
               onSelect: (nextValue) => {
-                setForm((current) => ({ ...current, brand: nextValue }));
+                setFormValue('brand', nextValue);
                 setIsAddingBrand(false);
               },
               onToggleAdding: () => setIsAddingBrand((current) => !current),
@@ -827,7 +984,7 @@ export default function App() {
               emptyMessage: 'No saved colors yet.',
               addPlaceholder: 'Add color',
               onSelect: (nextValue) => {
-                setForm((current) => ({ ...current, color: nextValue }));
+                setFormValue('color', nextValue);
                 setIsAddingColor(false);
               },
               onToggleAdding: () => setIsAddingColor((current) => !current),
@@ -847,7 +1004,7 @@ export default function App() {
               emptyMessage: 'No saved sizes yet.',
               addPlaceholder: 'Add size',
               onSelect: (nextValue) => {
-                setForm((current) => ({ ...current, size: nextValue }));
+                setFormValue('size', nextValue);
                 setIsAddingSize(false);
               },
               onToggleAdding: () => setIsAddingSize((current) => !current),
@@ -867,7 +1024,7 @@ export default function App() {
               emptyMessage: 'No saved category tags yet.',
               addPlaceholder: 'Add category tag',
               onSelect: (nextValue) => {
-                setForm((current) => ({ ...current, category: nextValue }));
+                setFormValue('category', nextValue);
                 setIsAddingCategory(false);
               },
               onToggleAdding: () => setIsAddingCategory((current) => !current),
@@ -886,9 +1043,7 @@ export default function App() {
               {conditionOptions.map((option) => (
                 <Pressable
                   key={option.value}
-                  onPress={() =>
-                    setForm((current) => ({ ...current, condition: option.value }))
-                  }
+                  onPress={() => setFormValue('condition', option.value)}
                   style={[
                     styles.conditionChip,
                     form.condition === option.value ? styles.conditionChipActive : null,
@@ -915,7 +1070,7 @@ export default function App() {
               emptyMessage: 'No saved storage locations yet.',
               addPlaceholder: 'Add storage information',
               onSelect: (nextValue) => {
-                setForm((current) => ({ ...current, storageLocation: nextValue }));
+                setFormValue('storageLocation', nextValue);
                 setIsAddingStorageLocation(false);
               },
               onToggleAdding: () => setIsAddingStorageLocation((current) => !current),
@@ -932,12 +1087,74 @@ export default function App() {
             <Text style={styles.inputLabel}>Notes</Text>
             <TextInput
               value={form.notes}
-              onChangeText={(value) => setForm((current) => ({ ...current, notes: value }))}
+              onChangeText={(value) => setFormValue('notes', value)}
               placeholder="Missing one gas cartridge adapter"
               style={[styles.input, styles.multilineInput]}
               multiline
               textAlignVertical="top"
             />
+
+            <Text style={styles.sectionTitle}>Price estimate</Text>
+            <Text style={styles.fieldHint}>
+              Searches eBay with the current brand, category, size, color, and condition.
+            </Text>
+            <Pressable
+              style={styles.secondaryButton}
+              onPress={() => void estimateItemPrice()}
+              disabled={isEstimatingPrice}
+            >
+              {isEstimatingPrice ? (
+                <ActivityIndicator color="#2563eb" />
+              ) : (
+                <Text style={styles.secondaryButtonText}>Estimate price (eBay)</Text>
+              )}
+            </Pressable>
+            <View style={styles.statusRow}>
+              {priceEstimateStatus.state === 'loading' ? (
+                <ActivityIndicator color="#2563eb" />
+              ) : null}
+              <Text
+                style={[
+                  styles.statusText,
+                  priceEstimateStatus.state === 'error' ? styles.errorText : null,
+                  priceEstimateStatus.state === 'success' ? styles.successText : null,
+                ]}
+              >
+                {priceEstimateStatus.message}
+              </Text>
+            </View>
+            {priceEstimate ? (
+              <View
+                style={[
+                  styles.estimateCard,
+                  isPriceEstimateStale ? styles.estimateCardStale : null,
+                ]}
+              >
+                <Text style={styles.estimateLabel}>eBay estimate</Text>
+                {priceEstimate.estimate_found ? (
+                  <Text style={styles.estimateRange}>{formatPriceEstimateRange(priceEstimate)}</Text>
+                ) : (
+                  <Text style={styles.estimateUnavailableText}>No comparable listings found.</Text>
+                )}
+                <Text style={styles.estimateMeta}>{priceEstimate.price_source_label}</Text>
+                {priceEstimate.query ? (
+                  <Text style={styles.estimateMeta}>Matched query: {priceEstimate.query}</Text>
+                ) : null}
+                {!priceEstimate.estimate_found && priceEstimate.query_attempts.length > 0 ? (
+                  <Text style={styles.estimateMeta}>
+                    Tried: {formatEstimateAttempts(priceEstimate.query_attempts)}
+                  </Text>
+                ) : null}
+                {priceEstimate.condition_filter_applied ? (
+                  <Text style={styles.estimateMeta}>Condition filter applied</Text>
+                ) : null}
+                {isPriceEstimateStale ? (
+                  <Text style={[styles.estimateWarning, styles.errorText]}>
+                    The estimate is stale because pricing details changed.
+                  </Text>
+                ) : null}
+              </View>
+            ) : null}
 
             <Pressable style={styles.primaryButton} onPress={() => void submitItem()}>
               <Text style={styles.primaryButtonText}>Save item</Text>
@@ -1238,6 +1455,43 @@ const styles = StyleSheet.create({
     marginTop: -4,
     color: '#64748b',
     lineHeight: 20,
+  },
+  estimateCard: {
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#bfdbfe',
+    backgroundColor: '#eff6ff',
+    padding: 16,
+    gap: 6,
+  },
+  estimateCardStale: {
+    borderColor: '#fecaca',
+    backgroundColor: '#fff7ed',
+  },
+  estimateLabel: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    color: '#1d4ed8',
+    textTransform: 'uppercase',
+  },
+  estimateRange: {
+    fontSize: 24,
+    fontWeight: '700',
+    color: '#0f172a',
+  },
+  estimateUnavailableText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#0f172a',
+  },
+  estimateMeta: {
+    color: '#334155',
+    lineHeight: 20,
+  },
+  estimateWarning: {
+    marginTop: 4,
+    fontWeight: '600',
   },
   conditionRow: {
     flexDirection: 'row',

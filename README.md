@@ -100,6 +100,7 @@ The API exposes:
 - `GET /api/health/` (public)
 - `GET /api/items/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
 - `POST /api/items/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
+- `POST /api/items/estimate-price/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
 - `POST /api/items/suggest/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
 - `DELETE /api/items/<id>/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
 - `GET /api/brands/` (`Authorization: Bearer <DJANGO_API_TOKEN>` required)
@@ -116,6 +117,18 @@ Optional AI suggestions are available for brand, color, size, category, and cond
 - `ITEM_SUGGESTIONS_AI_MODEL`
 - `ITEM_SUGGESTIONS_AI_API_KEY`
 - `ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS`
+
+Optional eBay price estimation is available when the backend is configured with:
+
+- `EBAY_PRICE_ESTIMATION_CLIENT_ID`
+- `EBAY_PRICE_ESTIMATION_CLIENT_SECRET`
+- `EBAY_PRICE_ESTIMATION_SOURCE` (`active_listings` by default, or `sold_items` if your eBay app has Marketplace Insights access)
+- `EBAY_PRICE_ESTIMATION_SCOPE`
+- `EBAY_PRICE_ESTIMATION_MARKETPLACE`
+- `EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS`
+- `EBAY_PRICE_ESTIMATION_SAMPLE_SIZE`
+
+The mobile create-item screen can request an estimated price range from eBay using the current brand, category, size, color, and condition. By default the estimate is based on current eBay asking prices, so treat it as a guide rather than a sold-price valuation.
 
 ### Mobile
 
@@ -163,7 +176,7 @@ When running the Expo app on a **physical iOS device**, use a **stable HTTPS tun
 5. Set `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` to the same value as `DJANGO_API_TOKEN` in `apps/backend/.env`.
 6. Restart the backend and Expo after changing `.env`.
 7. Start Expo with `npm run mobile:start`, then open the app on the device.
-8. Use the iOS-style bottom tabs to open **Create item**, optionally tap **Suggest details (AI)** after selecting a photo, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
+8. Use the iOS-style bottom tabs to open **Create item**, optionally tap **Suggest details (AI)** after selecting a photo, optionally request an eBay price estimate, save the item, review or delete it in **Items**, and check **Info** for the current configured API.
 
 Use a hostname you can keep stable if possible. If the tunnel URL changes, update both `.env` files again before testing.
 
@@ -194,6 +207,8 @@ Each item currently stores:
 Only the photo is required when creating an item.
 
 After selecting a photo, the app can optionally ask the backend for AI suggestions for brand, color, size, category, and condition. Suggested values are never auto-saved: you can review and change everything before saving the item.
+
+The create-item screen can also request an eBay-backed price estimate after you add at least a brand or category. Estimates are shown as a range and become stale when you change brand, category, size, color, or condition afterward.
 
 Categories behave like tags in the mobile app: you can tap an existing category chip or add a new one via `+`.
 

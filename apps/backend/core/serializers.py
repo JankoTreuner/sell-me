@@ -22,3 +22,15 @@ class ItemSerializer(serializers.ModelSerializer):
             "created_at",
         ]
         read_only_fields = ["id", "user_item_id", "created_at"]
+
+
+class ItemPriceEstimateRequestSerializer(serializers.Serializer):
+    brand = serializers.CharField(max_length=255, allow_blank=True, required=False)
+    color = serializers.CharField(max_length=255, allow_blank=True, required=False)
+    size = serializers.CharField(max_length=255, allow_blank=True, required=False)
+    category = serializers.CharField(max_length=255, allow_blank=True, required=False)
+    condition = serializers.ChoiceField(
+        choices=[choice for choice, _label in Item.Condition.choices],
+        allow_blank=True,
+        required=False,
+    )
