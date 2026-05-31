@@ -1,5 +1,6 @@
 import 'react-native-gesture-handler';
 import { registerRootComponent } from 'expo';
+import * as SplashScreen from 'expo-splash-screen';
 import { Component, createElement, type ErrorInfo, type ReactNode } from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -13,6 +14,35 @@ type RootErrorBoundaryState = {
   isFatal: boolean;
   source: 'render' | 'global' | null;
 };
+
+console.log('sell-me mobile startup: evaluating index.ts');
+
+void SplashScreen.preventAutoHideAsync().then(
+  () => {
+    console.log('sell-me mobile startup: native splash auto-hide prevented');
+  },
+  (error: unknown) => {
+    console.error('sell-me mobile startup: failed to prevent splash auto-hide', error);
+  },
+);
+
+let hasHiddenSplashScreen = false;
+
+async function hideNativeSplashScreen(trigger: string) {
+  if (hasHiddenSplashScreen) {
+    return;
+  }
+
+  hasHiddenSplashScreen = true;
+
+  try {
+    await SplashScreen.hideAsync();
+    console.log(`sell-me mobile startup: native splash hidden (${trigger})`);
+  } catch (error) {
+    hasHiddenSplashScreen = false;
+    console.error(`sell-me mobile startup: failed to hide native splash (${trigger})`, error);
+  }
+}
 
 function MobileAppLoader() {
   const LoadedApp = require('./App').default as () => ReactNode;
@@ -29,6 +59,7 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
   private restoreGlobalHandler?: () => void;
 
   componentDidMount() {
+    console.log('sell-me mobile startup: RootErrorBoundary mounted');
     const errorUtils = (globalThis as typeof globalThis & { ErrorUtils?: ErrorUtilsLike }).ErrorUtils;
     const previousHandler = errorUtils?.getGlobalHandler?.();
 
@@ -51,6 +82,8 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
         }
       };
     }
+
+    void hideNativeSplashScreen('root-boundary-mounted');
   }
 
   componentWillUnmount() {
@@ -99,6 +132,7 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
 }
 
 function AppRoot() {
+  console.log('sell-me mobile startup: rendering AppRoot');
   return createElement(RootErrorBoundary, null, createElement(MobileAppLoader));
 }
 
@@ -140,4 +174,10 @@ const styles = StyleSheet.create({
   },
 });
 
-registerRootComponent(AppRoot);
+try {
+  registerRootComponent(AppRoot);
+  console.log('sell-me mobile startup: registerRootComponent succeeded');
+} catch (error) {
+  console.error('sell-me mobile startup: registerRootComponent failed', error);
+  throw error;
+}

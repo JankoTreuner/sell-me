@@ -7,6 +7,12 @@
     "icon": "./assets/icon.png",
     "plugins": [
       [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#111827"
+        }
+      ],
+      [
         "expo-image-picker",
         {
           "cameraPermission": "Allow sell-me to take photos of your items.",
