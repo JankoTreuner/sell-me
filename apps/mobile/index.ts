@@ -1,7 +1,16 @@
 import 'react-native-gesture-handler';
 import { registerRootComponent } from 'expo';
 import * as SplashScreen from 'expo-splash-screen';
-import { Component, createElement, type ErrorInfo, type ReactNode } from 'react';
+import {
+  Component,
+  createElement,
+  useEffect,
+  useMemo,
+  useState,
+  type ComponentType,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react';
 import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 type ErrorUtilsLike = {
@@ -44,11 +53,6 @@ async function hideNativeSplashScreen(trigger: string) {
   }
 }
 
-function MobileAppLoader() {
-  const LoadedApp = require('./App').default as () => ReactNode;
-  return createElement(LoadedApp);
-}
-
 class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoundaryState> {
   state: RootErrorBoundaryState = {
     error: null,
@@ -83,7 +87,6 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
       };
     }
 
-    void hideNativeSplashScreen('root-boundary-mounted');
   }
 
   componentWillUnmount() {
@@ -131,9 +134,120 @@ class RootErrorBoundary extends Component<{ children: ReactNode }, RootErrorBoun
   }
 }
 
+type BootState =
+  | { state: 'loading'; hasTimedOut: boolean }
+  | { state: 'loaded'; AppComponent: ComponentType }
+  | { state: 'error'; error: Error };
+
+function getBootMessage(hasTimedOut: boolean) {
+  if (!hasTimedOut) {
+    return 'Loading the app module…';
+  }
+
+  return 'The app module is still loading. This usually means startup is getting stuck before the main UI renders.';
+}
+
+function BootScreen({ hasTimedOut }: { hasTimedOut: boolean }) {
+  return createElement(
+    View,
+    { style: styles.screen },
+    createElement(
+      ScrollView,
+      { contentContainerStyle: styles.content },
+      createElement(Text, { style: styles.title }, 'Starting sell-me…'),
+      createElement(Text, { style: styles.meta }, getBootMessage(hasTimedOut)),
+      createElement(
+        Text,
+        { style: styles.hint },
+        hasTimedOut
+          ? 'If this stays on screen in TestFlight, the problem is inside App.tsx module startup or one of its imports.'
+          : 'This screen is rendered directly from index.ts before the main app module loads.',
+      ),
+    ),
+  );
+}
+
 function AppRoot() {
+  const [bootState, setBootState] = useState<BootState>({
+    state: 'loading',
+    hasTimedOut: false,
+  });
+
   console.log('sell-me mobile startup: rendering AppRoot');
-  return createElement(RootErrorBoundary, null, createElement(MobileAppLoader));
+
+  useEffect(() => {
+    console.log('sell-me mobile startup: AppRoot mounted');
+    let isMounted = true;
+
+    const timeoutId = setTimeout(() => {
+      if (!isMounted) {
+        return;
+      }
+
+      console.error('sell-me mobile startup: loading App.tsx timed out');
+      setBootState((current) => (current.state === 'loading' ? { state: 'loading', hasTimedOut: true } : current));
+    }, 4000);
+
+    void hideNativeSplashScreen('app-root-mounted');
+
+    Promise.resolve()
+      .then(() => {
+        console.log('sell-me mobile startup: requiring App.tsx');
+        return require('./App').default as ComponentType;
+      })
+      .then((AppComponent) => {
+        if (!isMounted) {
+          return;
+        }
+
+        console.log('sell-me mobile startup: App.tsx loaded');
+        setBootState({ state: 'loaded', AppComponent });
+      })
+      .catch((error: unknown) => {
+        const resolvedError = error instanceof Error ? error : new Error(String(error));
+        console.error('sell-me mobile startup: failed to load App.tsx', resolvedError);
+
+        if (!isMounted) {
+          return;
+        }
+
+        setBootState({ state: 'error', error: resolvedError });
+      });
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timeoutId);
+    };
+  }, []);
+
+  const content = useMemo(() => {
+    if (bootState.state === 'loading') {
+      return createElement(BootScreen, { hasTimedOut: bootState.hasTimedOut });
+    }
+
+    if (bootState.state === 'error') {
+      return createElement(
+        View,
+        { style: styles.screen },
+        createElement(
+          ScrollView,
+          { contentContainerStyle: styles.content },
+          createElement(Text, { style: styles.title }, 'The app module failed during startup.'),
+          createElement(Text, { style: styles.message }, bootState.error.message || 'Unknown error'),
+          bootState.error.stack ? createElement(Text, { style: styles.stack }, bootState.error.stack) : null,
+          createElement(
+            Text,
+            { style: styles.hint },
+            'Capture this screen and device logs from Console.app or Xcode Devices and Simulators to debug the release build.',
+          ),
+        ),
+      );
+    }
+
+    return createElement(bootState.AppComponent);
+  }, [bootState]);
+
+  return createElement(RootErrorBoundary, null, content);
 }
 
 const styles = StyleSheet.create({
