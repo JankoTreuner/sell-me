@@ -1,6 +1,7 @@
 const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
 const configuredApiToken = process.env.EXPO_PUBLIC_API_TOKEN?.trim();
 const defaultApiUrl = __DEV__ ? 'http://127.0.0.1:8000/api' : 'https://sell-me.codeschlacht.de/api';
+const API_REQUEST_TIMEOUT_MS = 10_000;
 
 export const API_BASE_URL = (configuredApiUrl || defaultApiUrl).replace(
   /\/$/,
@@ -28,4 +29,20 @@ export function getApiRequestInit(init: RequestInit = {}): RequestInit {
     ...init,
     headers,
   };
+}
+
+export async function fetchApi(input: string, init: RequestInit = {}) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => {
+    controller.abort();
+  }, API_REQUEST_TIMEOUT_MS);
+
+  try {
+    return await fetch(input, {
+      ...getApiRequestInit(init),
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timeout);
+  }
 }

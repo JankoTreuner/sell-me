@@ -25,6 +25,7 @@ import {
   BRANDS_URL,
   CATEGORIES_URL,
   COLORS_URL,
+  fetchApi,
   getApiRequestInit,
   ITEM_SUGGESTIONS_URL,
   ITEMS_URL,
@@ -137,6 +138,14 @@ function getAssetName(asset: ImagePickerAsset) {
   return uriParts[uriParts.length - 1] || `item-photo-${Date.now()}.jpg`;
 }
 
+function getRequestFailureMessage(error: unknown, fallback: string) {
+  if (error instanceof Error && error.name === 'AbortError') {
+    return 'The backend did not respond in time. Check the configured API URL, token, and server availability.';
+  }
+
+  return error instanceof Error ? error.message : fallback;
+}
+
 const Tab = createBottomTabNavigator<RootTabParamList>();
 
 export default function App() {
@@ -177,7 +186,7 @@ export default function App() {
     });
 
     try {
-      const response = await fetch(ITEMS_URL, getApiRequestInit());
+      const response = await fetchApi(ITEMS_URL);
       const payload = (await response.json()) as unknown;
 
       if (!response.ok) {
@@ -217,7 +226,7 @@ export default function App() {
 
   const loadOptionValues = async (url: string, setter: (values: string[]) => void) => {
     try {
-      const response = await fetch(url, getApiRequestInit());
+      const response = await fetchApi(url);
       const payload = (await response.json()) as unknown;
 
       if (!response.ok) {
@@ -360,8 +369,7 @@ export default function App() {
     );
 
     try {
-      const response = await fetch(ITEMS_URL, {
-        ...getApiRequestInit(),
+      const response = await fetchApi(ITEMS_URL, {
         method: 'POST',
         body: formData,
       });
@@ -396,8 +404,7 @@ export default function App() {
     } catch (error) {
       setSubmitStatus({
         state: 'error',
-        message:
-          error instanceof Error ? error.message : 'Saving the item failed unexpectedly.',
+        message: getRequestFailureMessage(error, 'Saving the item failed unexpectedly.'),
       });
     }
   };
@@ -428,8 +435,7 @@ export default function App() {
     );
 
     try {
-      const response = await fetch(ITEM_SUGGESTIONS_URL, {
-        ...getApiRequestInit(),
+      const response = await fetchApi(ITEM_SUGGESTIONS_URL, {
         method: 'POST',
         body: formData,
       });
@@ -485,10 +491,7 @@ export default function App() {
     } catch (error) {
       setSubmitStatus({
         state: 'error',
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Requesting AI suggestions failed unexpectedly.',
+        message: getRequestFailureMessage(error, 'Requesting AI suggestions failed unexpectedly.'),
       });
     } finally {
       setIsSuggestingDetails(false);
@@ -503,8 +506,7 @@ export default function App() {
     });
 
     try {
-      const response = await fetch(`${ITEMS_URL}${item.id}/`, {
-        ...getApiRequestInit(),
+      const response = await fetchApi(`${ITEMS_URL}${item.id}/`, {
         method: 'DELETE',
       });
 
@@ -520,8 +522,7 @@ export default function App() {
     } catch (error) {
       setItemsStatus({
         state: 'error',
-        message:
-          error instanceof Error ? error.message : 'Deleting the item failed unexpectedly.',
+        message: getRequestFailureMessage(error, 'Deleting the item failed unexpectedly.'),
       });
     } finally {
       setDeletingItemId(null);
