@@ -1,0 +1,16 @@
+{
+  "expo": {
+    "entryPoint": "./apps/mobile/index.ts",
+    "extra": {
+      "eas": {
+        "projectId": "26359f44-1e2f-4a9b-8724-6b85e12c611e"
+      }
+    },
+    "ios": {
+      "bundleIdentifier": "de.jankotreuner.sellme",
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    }
+  }
+}
