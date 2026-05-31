@@ -140,7 +140,7 @@ npm run mobile:start
 
 The Expo app is pinned to **SDK 54** and includes camera/library access for item photos.
 
-In development, the mobile app defaults to the same machine that serves the Expo bundle on port `8000`, which lets it reach a local backend running in Docker on your development machine without hardcoding `127.0.0.1`.
+In development, the mobile app defaults to the same machine that serves the Expo bundle on port `8000`, which lets it reach a local backend running in Docker on your development machine without hardcoding `127.0.0.1`. On Android emulators, loopback addresses are mapped to `10.0.2.2` automatically.
 
 Set the same token in `apps/mobile/.env`:
 
@@ -186,7 +186,7 @@ If you do not want to use a tunnel and your phone is on the same Wi-Fi network, 
 
 1. If you run the backend directly, start it with `make backend-run-lan`.
 2. If you run the backend in Docker, keep `make backend-docker-run` running and use the host machine's LAN IP.
-3. Either leave `EXPO_PUBLIC_API_URL` unset so the app uses the Expo host machine automatically, or set it explicitly to `http://<your-lan-ip>:8000/api`.
+3. Either leave `EXPO_PUBLIC_API_URL` unset so the app uses the Expo host machine automatically, or set it explicitly to `http://<your-lan-ip>:8000/api`. If Expo is running through a tunnel or on a different network path, set `EXPO_PUBLIC_API_URL` explicitly.
 4. Keep `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` matched to `DJANGO_API_TOKEN` in `apps/backend/.env`.
 5. Restart Expo after changing `.env`.
 

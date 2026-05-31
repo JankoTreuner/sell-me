@@ -4,6 +4,30 @@ const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
 const configuredApiToken = process.env.EXPO_PUBLIC_API_TOKEN?.trim();
 const API_REQUEST_TIMEOUT_MS = 10_000;
 
+function isLoopbackHost(host: string) {
+  return host === 'localhost' || host === '127.0.0.1' || host === '::1';
+}
+
+function isPrivateIpv4Host(host: string) {
+  return (
+    /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host)
+  );
+}
+
+function normalizeDevelopmentHost(host: string) {
+  if (Platform.OS === 'android' && isLoopbackHost(host)) {
+    return '10.0.2.2';
+  }
+
+  if (Platform.OS !== 'android' && isLoopbackHost(host)) {
+    return '127.0.0.1';
+  }
+
+  return host;
+}
+
 function getDevelopmentApiUrl() {
   const sourceCode = NativeModules.SourceCode as { scriptURL?: string } | undefined;
   const scriptUrl = sourceCode?.scriptURL?.trim();
@@ -12,8 +36,8 @@ function getDevelopmentApiUrl() {
     try {
       const host = new URL(scriptUrl).hostname;
 
-      if (host) {
-        return `http://${host}:8000/api`;
+      if (host && (isLoopbackHost(host) || isPrivateIpv4Host(host))) {
+        return `http://${normalizeDevelopmentHost(host)}:8000/api`;
       }
     } catch {
       // Fall back to platform defaults when Metro's script URL is unavailable.
