@@ -1,7 +1,29 @@
+import { NativeModules, Platform } from 'react-native';
+
 const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
 const configuredApiToken = process.env.EXPO_PUBLIC_API_TOKEN?.trim();
-const defaultApiUrl = __DEV__ ? 'http://127.0.0.1:8000/api' : 'https://sell-me.codeschlacht.de/api';
 const API_REQUEST_TIMEOUT_MS = 10_000;
+
+function getDevelopmentApiUrl() {
+  const sourceCode = NativeModules.SourceCode as { scriptURL?: string } | undefined;
+  const scriptUrl = sourceCode?.scriptURL?.trim();
+
+  if (scriptUrl) {
+    try {
+      const host = new URL(scriptUrl).hostname;
+
+      if (host) {
+        return `http://${host}:8000/api`;
+      }
+    } catch {
+      // Fall back to platform defaults when Metro's script URL is unavailable.
+    }
+  }
+
+  return Platform.OS === 'android' ? 'http://10.0.2.2:8000/api' : 'http://127.0.0.1:8000/api';
+}
+
+const defaultApiUrl = __DEV__ ? getDevelopmentApiUrl() : 'https://sell-me.codeschlacht.de/api';
 
 export const API_BASE_URL = (configuredApiUrl || defaultApiUrl).replace(
   /\/$/,

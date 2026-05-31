@@ -140,7 +140,7 @@ npm run mobile:start
 
 The Expo app is pinned to **SDK 54** and includes camera/library access for item photos.
 
-By default the mobile app targets `http://127.0.0.1:8000/api`.
+In development, the mobile app defaults to the same machine that serves the Expo bundle on port `8000`, which lets it reach a local backend running in Docker on your development machine without hardcoding `127.0.0.1`.
 
 Set the same token in `apps/mobile/.env`:
 
@@ -153,7 +153,7 @@ When running the Expo app on **iOS Simulator** with the backend hosted locally o
 1. Start the backend with either `make backend-run` or `make backend-docker-run`.
 2. In another terminal, start Expo with `npm run mobile:start`.
 3. Press `i` in the Expo terminal, or run `npm run mobile:ios`.
-4. Leave `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` set to `http://127.0.0.1:8000/api`.
+4. You can leave `EXPO_PUBLIC_API_URL` unset, or keep it set to `http://127.0.0.1:8000/api`.
 5. Set `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` to the same value as `DJANGO_API_TOKEN` in `apps/backend/.env`.
 6. Use the iOS-style bottom tabs to open **Create item**, switch to **Items** to see saved inventory entries, and open **Info** for the app description, configured API, and whether a token is configured in the app.
 
@@ -186,7 +186,7 @@ If you do not want to use a tunnel and your phone is on the same Wi-Fi network, 
 
 1. If you run the backend directly, start it with `make backend-run-lan`.
 2. If you run the backend in Docker, keep `make backend-docker-run` running and use the host machine's LAN IP.
-3. Set `EXPO_PUBLIC_API_URL` in `apps/mobile/.env` to `http://<your-lan-ip>:8000/api`.
+3. Either leave `EXPO_PUBLIC_API_URL` unset so the app uses the Expo host machine automatically, or set it explicitly to `http://<your-lan-ip>:8000/api`.
 4. Keep `EXPO_PUBLIC_API_TOKEN` in `apps/mobile/.env` matched to `DJANGO_API_TOKEN` in `apps/backend/.env`.
 5. Restart Expo after changing `.env`.
 
