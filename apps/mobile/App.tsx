@@ -755,13 +755,13 @@ export default function App() {
   );
 
   const renderInfoScreen = () => (
-    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
+    <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>{renderHeaderCard()}</ScrollView>
     </SafeAreaView>
   );
 
   const renderCreateScreen = () => (
-    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
+    <SafeAreaView style={styles.container}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.card}>
             <Text style={styles.sectionTitle}>Item photo</Text>
@@ -963,7 +963,7 @@ export default function App() {
   );
 
   const renderListScreen = () => (
-    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
+    <SafeAreaView style={styles.container}>
       <FlatList
         data={items}
         keyExtractor={(item) => String(item.id)}
@@ -1016,7 +1016,13 @@ export default function App() {
 
   return (
     <View style={styles.appRoot}>
-      <NavigationContainer ref={navigationRef}>
+      <NavigationContainer
+        ref={navigationRef}
+        onReady={() => {
+          setHasVisibleScreen(true);
+          setStartupWarningVisible(false);
+        }}
+      >
         <Tab.Navigator
           initialRouteName="Items"
           screenOptions={({ route }) => ({
@@ -1084,7 +1090,7 @@ export default function App() {
 const styles = StyleSheet.create({
   appRoot: {
     flex: 1,
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#111827',
   },
   container: {
     flex: 1,
@@ -1092,7 +1098,7 @@ const styles = StyleSheet.create({
   },
   startupOverlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#111827',
     justifyContent: 'center',
     padding: 20,
   },

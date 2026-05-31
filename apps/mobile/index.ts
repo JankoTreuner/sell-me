@@ -26,6 +26,11 @@ type RootErrorBoundaryState = {
 
 console.log('sell-me mobile startup: evaluating index.ts');
 
+SplashScreen.setOptions({
+  fade: true,
+  duration: 250,
+});
+
 void SplashScreen.preventAutoHideAsync().then(
   () => {
     console.log('sell-me mobile startup: native splash auto-hide prevented');
@@ -178,6 +183,9 @@ function AppRoot() {
   useEffect(() => {
     console.log('sell-me mobile startup: AppRoot mounted');
     let isMounted = true;
+    const splashHideFrame = requestAnimationFrame(() => {
+      void hideNativeSplashScreen('boot-screen-first-frame');
+    });
 
     const timeoutId = setTimeout(() => {
       if (!isMounted) {
@@ -187,8 +195,6 @@ function AppRoot() {
       console.error('sell-me mobile startup: loading App.tsx timed out');
       setBootState((current) => (current.state === 'loading' ? { state: 'loading', hasTimedOut: true } : current));
     }, 4000);
-
-    void hideNativeSplashScreen('app-root-mounted');
 
     Promise.resolve()
       .then(() => {
@@ -216,6 +222,7 @@ function AppRoot() {
 
     return () => {
       isMounted = false;
+      cancelAnimationFrame(splashHideFrame);
       clearTimeout(timeoutId);
     };
   }, []);
