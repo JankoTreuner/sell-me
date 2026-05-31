@@ -150,6 +150,8 @@ const Tab = createBottomTabNavigator<RootTabParamList>();
 
 export default function App() {
   const navigationRef = useNavigationContainerRef<RootTabParamList>();
+  const [hasVisibleScreen, setHasVisibleScreen] = useState(false);
+  const [startupWarningVisible, setStartupWarningVisible] = useState(false);
   const [items, setItems] = useState<InventoryItem[]>([]);
   const [itemsStatus, setItemsStatus] = useState<StatusState>({
     state: 'idle',
@@ -223,6 +225,21 @@ export default function App() {
     void loadSizes();
     void loadStorageLocations();
   }, []);
+
+  useEffect(() => {
+    if (hasVisibleScreen) {
+      setStartupWarningVisible(false);
+      return;
+    }
+
+    const warningTimer = setTimeout(() => {
+      setStartupWarningVisible(true);
+    }, 4000);
+
+    return () => {
+      clearTimeout(warningTimer);
+    };
+  }, [hasVisibleScreen]);
 
   const loadOptionValues = async (url: string, setter: (values: string[]) => void) => {
     try {
@@ -738,13 +755,13 @@ export default function App() {
   );
 
   const renderInfoScreen = () => (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
       <ScrollView contentContainerStyle={styles.scrollContent}>{renderHeaderCard()}</ScrollView>
     </SafeAreaView>
   );
 
   const renderCreateScreen = () => (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.card}>
             <Text style={styles.sectionTitle}>Item photo</Text>
@@ -946,7 +963,7 @@ export default function App() {
   );
 
   const renderListScreen = () => (
-    <SafeAreaView style={styles.container}>
+    <SafeAreaView style={styles.container} onLayout={() => setHasVisibleScreen(true)}>
       <FlatList
         data={items}
         keyExtractor={(item) => String(item.id)}
@@ -998,50 +1015,97 @@ export default function App() {
   );
 
   return (
-    <NavigationContainer ref={navigationRef}>
-      <Tab.Navigator
-        initialRouteName="Items"
-        screenOptions={({ route }) => ({
-          headerShown: false,
-          tabBarActiveTintColor: '#2563eb',
-          tabBarInactiveTintColor: '#64748b',
-          tabBarIcon: ({ color, size, focused }) => {
-            const iconName =
-              route.name === 'Items'
-                ? focused
-                  ? 'list'
-                  : 'list-outline'
-                : route.name === 'Create'
+    <View style={styles.appRoot}>
+      <NavigationContainer ref={navigationRef}>
+        <Tab.Navigator
+          initialRouteName="Items"
+          screenOptions={({ route }) => ({
+            headerShown: false,
+            tabBarActiveTintColor: '#2563eb',
+            tabBarInactiveTintColor: '#64748b',
+            tabBarIcon: ({ color, size, focused }) => {
+              const iconName =
+                route.name === 'Items'
                   ? focused
-                    ? 'add-circle'
-                    : 'add-circle-outline'
-                  : focused
-                    ? 'information-circle'
-                    : 'information-circle-outline';
+                    ? 'list'
+                    : 'list-outline'
+                  : route.name === 'Create'
+                    ? focused
+                      ? 'add-circle'
+                      : 'add-circle-outline'
+                    : focused
+                      ? 'information-circle'
+                      : 'information-circle-outline';
 
-            return <Ionicons name={iconName} size={size} color={color} />;
-          },
-        })}
-      >
-        <Tab.Screen name="Items" options={{ title: 'Items' }}>
-          {renderListScreen}
-        </Tab.Screen>
-        <Tab.Screen name="Create" options={{ title: 'Create item' }}>
-          {renderCreateScreen}
-        </Tab.Screen>
-        <Tab.Screen name="Info" options={{ title: 'Info' }}>
-          {renderInfoScreen}
-        </Tab.Screen>
-      </Tab.Navigator>
-      <StatusBar style="auto" />
-    </NavigationContainer>
+              return <Ionicons name={iconName} size={size} color={color} />;
+            },
+          })}
+        >
+          <Tab.Screen name="Items" options={{ title: 'Items' }}>
+            {renderListScreen}
+          </Tab.Screen>
+          <Tab.Screen name="Create" options={{ title: 'Create item' }}>
+            {renderCreateScreen}
+          </Tab.Screen>
+          <Tab.Screen name="Info" options={{ title: 'Info' }}>
+            {renderInfoScreen}
+          </Tab.Screen>
+        </Tab.Navigator>
+        <StatusBar style="auto" />
+      </NavigationContainer>
+      {!hasVisibleScreen ? (
+        <View style={styles.startupOverlay}>
+          <View style={styles.startupCard}>
+            <Text style={styles.title}>sell-me</Text>
+            <Text style={styles.subtitle}>
+              {startupWarningVisible
+                ? 'The app is still starting. This usually means the first real screen did not finish rendering yet.'
+                : 'Starting the app...'}
+            </Text>
+            <View style={styles.statusRow}>
+              {!startupWarningVisible ? <ActivityIndicator color="#2563eb" /> : null}
+              <Text style={[styles.statusText, startupWarningVisible ? styles.errorText : null]}>
+                {startupWarningVisible
+                  ? 'Startup is taking longer than expected. Check the build configuration, device logs, and the configured API below.'
+                  : itemsStatus.message}
+              </Text>
+            </View>
+            <Text style={styles.apiLabel}>Configured API</Text>
+            <Text style={styles.apiValue}>{API_BASE_URL}</Text>
+            <Text style={styles.apiLabel}>API authentication</Text>
+            <Text style={styles.apiValue}>{API_AUTH_TOKEN ? 'Bearer token configured' : 'No token configured'}</Text>
+          </View>
+        </View>
+      ) : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  appRoot: {
+    flex: 1,
+    backgroundColor: '#f8fafc',
+  },
   container: {
     flex: 1,
     backgroundColor: '#f8fafc',
+  },
+  startupOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: '#f8fafc',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  startupCard: {
+    borderRadius: 16,
+    backgroundColor: '#ffffff',
+    padding: 20,
+    gap: 12,
+    shadowColor: '#0f172a',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.06,
+    shadowRadius: 20,
+    elevation: 3,
   },
   headerCard: {
     margin: 16,
