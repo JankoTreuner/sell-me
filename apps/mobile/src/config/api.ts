@@ -1,7 +1,8 @@
 const configuredApiUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
 const configuredApiToken = process.env.EXPO_PUBLIC_API_TOKEN?.trim();
+const defaultApiUrl = __DEV__ ? 'http://127.0.0.1:8000/api' : 'https://sell-me.codeschlacht.de/api';
 
-export const API_BASE_URL = (configuredApiUrl || 'http://127.0.0.1:8000/api').replace(
+export const API_BASE_URL = (configuredApiUrl || defaultApiUrl).replace(
   /\/$/,
   '',
 );
