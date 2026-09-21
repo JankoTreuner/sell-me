@@ -1,0 +1,1416 @@
+[
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "get_asgi_application",
+        "importPath": "django.core.asgi",
+        "description": "django.core.asgi",
+        "isExtraImport": true,
+        "detail": "django.core.asgi",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "load_dotenv",
+        "importPath": "dotenv",
+        "description": "dotenv",
+        "isExtraImport": true,
+        "detail": "dotenv",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "django.conf",
+        "description": "django.conf",
+        "isExtraImport": true,
+        "detail": "django.conf",
+        "documentation": {}
+    },
+    {
+        "label": "static",
+        "importPath": "django.conf.urls.static",
+        "description": "django.conf.urls.static",
+        "isExtraImport": true,
+        "detail": "django.conf.urls.static",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "admin",
+        "importPath": "django.contrib",
+        "description": "django.contrib",
+        "isExtraImport": true,
+        "detail": "django.contrib",
+        "documentation": {}
+    },
+    {
+        "label": "include",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "path",
+        "importPath": "django.urls",
+        "description": "django.urls",
+        "isExtraImport": true,
+        "detail": "django.urls",
+        "documentation": {}
+    },
+    {
+        "label": "get_wsgi_application",
+        "importPath": "django.core.wsgi",
+        "description": "django.core.wsgi",
+        "isExtraImport": true,
+        "detail": "django.core.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "migrations",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "models",
+        "importPath": "django.db",
+        "description": "django.db",
+        "isExtraImport": true,
+        "detail": "django.db",
+        "documentation": {}
+    },
+    {
+        "label": "base64",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "base64",
+        "description": "base64",
+        "detail": "base64",
+        "documentation": {}
+    },
+    {
+        "label": "json",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "json",
+        "description": "json",
+        "detail": "json",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "error",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "error",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "parse",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "request",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "error",
+        "importPath": "urllib",
+        "description": "urllib",
+        "isExtraImport": true,
+        "detail": "urllib",
+        "documentation": {}
+    },
+    {
+        "label": "AppConfig",
+        "importPath": "django.apps",
+        "description": "django.apps",
+        "isExtraImport": true,
+        "detail": "django.apps",
+        "documentation": {}
+    },
+    {
+        "label": "secrets",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "secrets",
+        "description": "secrets",
+        "detail": "secrets",
+        "documentation": {}
+    },
+    {
+        "label": "dataclass",
+        "importPath": "dataclasses",
+        "description": "dataclasses",
+        "isExtraImport": true,
+        "detail": "dataclasses",
+        "documentation": {}
+    },
+    {
+        "label": "authentication",
+        "importPath": "rest_framework",
+        "description": "rest_framework",
+        "isExtraImport": true,
+        "detail": "rest_framework",
+        "documentation": {}
+    },
+    {
+        "label": "exceptions",
+        "importPath": "rest_framework",
+        "description": "rest_framework",
+        "isExtraImport": true,
+        "detail": "rest_framework",
+        "documentation": {}
+    },
+    {
+        "label": "serializers",
+        "importPath": "rest_framework",
+        "description": "rest_framework",
+        "isExtraImport": true,
+        "detail": "rest_framework",
+        "documentation": {}
+    },
+    {
+        "label": "generics",
+        "importPath": "rest_framework",
+        "description": "rest_framework",
+        "isExtraImport": true,
+        "detail": "rest_framework",
+        "documentation": {}
+    },
+    {
+        "label": "parsers",
+        "importPath": "rest_framework",
+        "description": "rest_framework",
+        "isExtraImport": true,
+        "detail": "rest_framework",
+        "documentation": {}
+    },
+    {
+        "label": "hashlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
+        "documentation": {}
+    },
+    {
+        "label": "Decimal",
+        "importPath": "decimal",
+        "description": "decimal",
+        "isExtraImport": true,
+        "detail": "decimal",
+        "documentation": {}
+    },
+    {
+        "label": "InvalidOperation",
+        "importPath": "decimal",
+        "description": "decimal",
+        "isExtraImport": true,
+        "detail": "decimal",
+        "documentation": {}
+    },
+    {
+        "label": "ROUND_HALF_UP",
+        "importPath": "decimal",
+        "description": "decimal",
+        "isExtraImport": true,
+        "detail": "decimal",
+        "documentation": {}
+    },
+    {
+        "label": "cache",
+        "importPath": "django.core.cache",
+        "description": "django.core.cache",
+        "isExtraImport": true,
+        "detail": "django.core.cache",
+        "documentation": {}
+    },
+    {
+        "label": "cache",
+        "importPath": "django.core.cache",
+        "description": "django.core.cache",
+        "isExtraImport": true,
+        "detail": "django.core.cache",
+        "documentation": {}
+    },
+    {
+        "label": "io",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "io",
+        "description": "io",
+        "detail": "io",
+        "documentation": {}
+    },
+    {
+        "label": "tempfile",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tempfile",
+        "description": "tempfile",
+        "detail": "tempfile",
+        "documentation": {}
+    },
+    {
+        "label": "patch",
+        "importPath": "unittest.mock",
+        "description": "unittest.mock",
+        "isExtraImport": true,
+        "detail": "unittest.mock",
+        "documentation": {}
+    },
+    {
+        "label": "SimpleUploadedFile",
+        "importPath": "django.core.files.uploadedfile",
+        "description": "django.core.files.uploadedfile",
+        "isExtraImport": true,
+        "detail": "django.core.files.uploadedfile",
+        "documentation": {}
+    },
+    {
+        "label": "SimpleTestCase",
+        "importPath": "django.test",
+        "description": "django.test",
+        "isExtraImport": true,
+        "detail": "django.test",
+        "documentation": {}
+    },
+    {
+        "label": "TestCase",
+        "importPath": "django.test",
+        "description": "django.test",
+        "isExtraImport": true,
+        "detail": "django.test",
+        "documentation": {}
+    },
+    {
+        "label": "override_settings",
+        "importPath": "django.test",
+        "description": "django.test",
+        "isExtraImport": true,
+        "detail": "django.test",
+        "documentation": {}
+    },
+    {
+        "label": "Image",
+        "importPath": "PIL",
+        "description": "PIL",
+        "isExtraImport": true,
+        "detail": "PIL",
+        "documentation": {}
+    },
+    {
+        "label": "Lower",
+        "importPath": "django.db.models.functions",
+        "description": "django.db.models.functions",
+        "isExtraImport": true,
+        "detail": "django.db.models.functions",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
+        "importPath": "rest_framework.response",
+        "description": "rest_framework.response",
+        "isExtraImport": true,
+        "detail": "rest_framework.response",
+        "documentation": {}
+    },
+    {
+        "label": "APIView",
+        "importPath": "rest_framework.views",
+        "description": "rest_framework.views",
+        "isExtraImport": true,
+        "detail": "rest_framework.views",
+        "documentation": {}
+    },
+    {
+        "label": "sys",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "sys",
+        "description": "sys",
+        "detail": "sys",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "apps.backend.config.asgi",
+        "description": "apps.backend.config.asgi",
+        "peekOfCode": "application = get_asgi_application()",
+        "detail": "apps.backend.config.asgi",
+        "documentation": {}
+    },
+    {
+        "label": "env_bool",
+        "kind": 2,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "def env_bool(name: str, default: bool) -> bool:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return value.lower() in {\"1\", \"true\", \"yes\", \"on\"}\ndef env_list(name: str, default: list[str]) -> list[str]:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return [item.strip() for item in value.split(\",\") if item.strip()]",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "env_list",
+        "kind": 2,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "def env_list(name: str, default: list[str]) -> list[str]:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return [item.strip() for item in value.split(\",\") if item.strip()]\ndef env_int(name: str, default: int) -> int:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return int(value)",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "env_int",
+        "kind": 2,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "def env_int(name: str, default: int) -> int:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return int(value)\ndef env_path(name: str, default: Path) -> Path:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return Path(value)",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "env_path",
+        "kind": 2,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "def env_path(name: str, default: Path) -> Path:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return Path(value)\nSECRET_KEY = os.getenv(\"DJANGO_SECRET_KEY\", \"change-me\")\nDEBUG = env_bool(\"DJANGO_DEBUG\", True)\nALLOWED_HOSTS = [\"*\"] if DEBUG else env_list(\"DJANGO_ALLOWED_HOSTS\", [\"127.0.0.1\", \"localhost\"])\nCORS_ALLOWED_ORIGINS = env_list(\n    \"DJANGO_CORS_ALLOWED_ORIGINS\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "BASE_DIR",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent.parent\nload_dotenv(BASE_DIR / \".env\")\ndef env_bool(name: str, default: bool) -> bool:\n    value = os.getenv(name)\n    if value is None:\n        return default\n    return value.lower() in {\"1\", \"true\", \"yes\", \"on\"}\ndef env_list(name: str, default: list[str]) -> list[str]:\n    value = os.getenv(name)\n    if value is None:",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "SECRET_KEY",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "SECRET_KEY = os.getenv(\"DJANGO_SECRET_KEY\", \"change-me\")\nDEBUG = env_bool(\"DJANGO_DEBUG\", True)\nALLOWED_HOSTS = [\"*\"] if DEBUG else env_list(\"DJANGO_ALLOWED_HOSTS\", [\"127.0.0.1\", \"localhost\"])\nCORS_ALLOWED_ORIGINS = env_list(\n    \"DJANGO_CORS_ALLOWED_ORIGINS\",\n    [\n        \"http://localhost:8081\",\n        \"http://127.0.0.1:8081\",\n        \"http://localhost:19006\",\n        \"http://127.0.0.1:19006\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEBUG",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "DEBUG = env_bool(\"DJANGO_DEBUG\", True)\nALLOWED_HOSTS = [\"*\"] if DEBUG else env_list(\"DJANGO_ALLOWED_HOSTS\", [\"127.0.0.1\", \"localhost\"])\nCORS_ALLOWED_ORIGINS = env_list(\n    \"DJANGO_CORS_ALLOWED_ORIGINS\",\n    [\n        \"http://localhost:8081\",\n        \"http://127.0.0.1:8081\",\n        \"http://localhost:19006\",\n        \"http://127.0.0.1:19006\",\n    ],",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ALLOWED_HOSTS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ALLOWED_HOSTS = [\"*\"] if DEBUG else env_list(\"DJANGO_ALLOWED_HOSTS\", [\"127.0.0.1\", \"localhost\"])\nCORS_ALLOWED_ORIGINS = env_list(\n    \"DJANGO_CORS_ALLOWED_ORIGINS\",\n    [\n        \"http://localhost:8081\",\n        \"http://127.0.0.1:8081\",\n        \"http://localhost:19006\",\n        \"http://127.0.0.1:19006\",\n    ],\n)",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "CORS_ALLOWED_ORIGINS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "CORS_ALLOWED_ORIGINS = env_list(\n    \"DJANGO_CORS_ALLOWED_ORIGINS\",\n    [\n        \"http://localhost:8081\",\n        \"http://127.0.0.1:8081\",\n        \"http://localhost:19006\",\n        \"http://127.0.0.1:19006\",\n    ],\n)\nCSRF_TRUSTED_ORIGINS = env_list(\"DJANGO_CSRF_TRUSTED_ORIGINS\", CORS_ALLOWED_ORIGINS)",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "CSRF_TRUSTED_ORIGINS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "CSRF_TRUSTED_ORIGINS = env_list(\"DJANGO_CSRF_TRUSTED_ORIGINS\", CORS_ALLOWED_ORIGINS)\n# Application definition\nINSTALLED_APPS = [\n    \"corsheaders\",\n    \"rest_framework\",\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "INSTALLED_APPS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "INSTALLED_APPS = [\n    \"corsheaders\",\n    \"rest_framework\",\n    'django.contrib.admin',\n    'django.contrib.auth',\n    'django.contrib.contenttypes',\n    'django.contrib.sessions',\n    'django.contrib.messages',\n    'django.contrib.staticfiles',\n    \"core\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MIDDLEWARE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "MIDDLEWARE = [\n    'django.middleware.security.SecurityMiddleware',\n    \"corsheaders.middleware.CorsMiddleware\",\n    'django.contrib.sessions.middleware.SessionMiddleware',\n    'django.middleware.common.CommonMiddleware',\n    'django.middleware.csrf.CsrfViewMiddleware',\n    'django.contrib.auth.middleware.AuthenticationMiddleware',\n    'django.contrib.messages.middleware.MessageMiddleware',\n    'django.middleware.clickjacking.XFrameOptionsMiddleware',\n]",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ROOT_URLCONF",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ROOT_URLCONF = 'config.urls'\nTEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': [],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.request',\n                'django.contrib.auth.context_processors.auth',",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TEMPLATES",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "TEMPLATES = [\n    {\n        'BACKEND': 'django.template.backends.django.DjangoTemplates',\n        'DIRS': [],\n        'APP_DIRS': True,\n        'OPTIONS': {\n            'context_processors': [\n                'django.template.context_processors.request',\n                'django.contrib.auth.context_processors.auth',\n                'django.contrib.messages.context_processors.messages',",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "WSGI_APPLICATION",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "WSGI_APPLICATION = 'config.wsgi.application'\n# Database\n# https://docs.djangoproject.com/en/5.2/ref/settings/#databases\nDATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': env_path(\"DJANGO_SQLITE_PATH\", BASE_DIR / 'db.sqlite3'),\n    }\n}\n# Password validation",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DATABASES",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "DATABASES = {\n    'default': {\n        'ENGINE': 'django.db.backends.sqlite3',\n        'NAME': env_path(\"DJANGO_SQLITE_PATH\", BASE_DIR / 'db.sqlite3'),\n    }\n}\n# Password validation\n# https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators\nAUTH_PASSWORD_VALIDATORS = [\n    {",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "AUTH_PASSWORD_VALIDATORS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "AUTH_PASSWORD_VALIDATORS = [\n    {\n        'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',\n    },\n    {\n        'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',\n    },",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "LANGUAGE_CODE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "LANGUAGE_CODE = 'en-us'\nTIME_ZONE = 'UTC'\nUSE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\nSTATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "TIME_ZONE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "TIME_ZONE = 'UTC'\nUSE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\nSTATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_I18N",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "USE_I18N = True\nUSE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\nSTATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "USE_TZ",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "USE_TZ = True\n# Static files (CSS, JavaScript, Images)\n# https://docs.djangoproject.com/en/5.2/howto/static-files/\nSTATIC_URL = 'static/'\nSTATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_URL",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "STATIC_URL = 'static/'\nSTATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",\n    ],\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.IsAuthenticated\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "STATIC_ROOT",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "STATIC_ROOT = env_path(\"DJANGO_STATIC_ROOT\", BASE_DIR / \"staticfiles\")\nMEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",\n    ],\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.IsAuthenticated\",\n    ],",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_URL",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "MEDIA_URL = \"media/\"\nMEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",\n    ],\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.IsAuthenticated\",\n    ],\n    \"DEFAULT_RENDERER_CLASSES\": [",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "MEDIA_ROOT",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "MEDIA_ROOT = env_path(\"DJANGO_MEDIA_ROOT\", BASE_DIR / \"media\")\nREST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",\n    ],\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.IsAuthenticated\",\n    ],\n    \"DEFAULT_RENDERER_CLASSES\": [\n        \"rest_framework.renderers.JSONRenderer\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "REST_FRAMEWORK",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "REST_FRAMEWORK = {\n    \"DEFAULT_AUTHENTICATION_CLASSES\": [\n        \"core.authentication.ApiTokenAuthentication\",\n    ],\n    \"DEFAULT_PERMISSION_CLASSES\": [\n        \"rest_framework.permissions.IsAuthenticated\",\n    ],\n    \"DEFAULT_RENDERER_CLASSES\": [\n        \"rest_framework.renderers.JSONRenderer\",\n        *(",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "API_AUTH_TOKEN",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "API_AUTH_TOKEN = os.getenv(\"DJANGO_API_TOKEN\", \"\")\nITEM_SUGGESTIONS_AI_BASE_URL = os.getenv(\n    \"ITEM_SUGGESTIONS_AI_BASE_URL\",\n    \"https://api.openai.com/v1\",\n)\nITEM_SUGGESTIONS_AI_MODEL = os.getenv(\"ITEM_SUGGESTIONS_AI_MODEL\", \"\")\nITEM_SUGGESTIONS_AI_API_KEY = os.getenv(\"ITEM_SUGGESTIONS_AI_API_KEY\", \"\")\nITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int(\"ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS\", 30)\nITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ITEM_SUGGESTIONS_AI_BASE_URL",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ITEM_SUGGESTIONS_AI_BASE_URL = os.getenv(\n    \"ITEM_SUGGESTIONS_AI_BASE_URL\",\n    \"https://api.openai.com/v1\",\n)\nITEM_SUGGESTIONS_AI_MODEL = os.getenv(\"ITEM_SUGGESTIONS_AI_MODEL\", \"\")\nITEM_SUGGESTIONS_AI_API_KEY = os.getenv(\"ITEM_SUGGESTIONS_AI_API_KEY\", \"\")\nITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int(\"ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS\", 30)\nITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL\n    and ITEM_SUGGESTIONS_AI_MODEL",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ITEM_SUGGESTIONS_AI_MODEL",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ITEM_SUGGESTIONS_AI_MODEL = os.getenv(\"ITEM_SUGGESTIONS_AI_MODEL\", \"\")\nITEM_SUGGESTIONS_AI_API_KEY = os.getenv(\"ITEM_SUGGESTIONS_AI_API_KEY\", \"\")\nITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int(\"ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS\", 30)\nITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL\n    and ITEM_SUGGESTIONS_AI_MODEL\n    and ITEM_SUGGESTIONS_AI_API_KEY\n)\nEBAY_API_BASE_URL = os.getenv(\"EBAY_API_BASE_URL\", \"https://api.ebay.com\")\nEBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ITEM_SUGGESTIONS_AI_API_KEY",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ITEM_SUGGESTIONS_AI_API_KEY = os.getenv(\"ITEM_SUGGESTIONS_AI_API_KEY\", \"\")\nITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int(\"ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS\", 30)\nITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL\n    and ITEM_SUGGESTIONS_AI_MODEL\n    and ITEM_SUGGESTIONS_AI_API_KEY\n)\nEBAY_API_BASE_URL = os.getenv(\"EBAY_API_BASE_URL\", \"https://api.ebay.com\")\nEBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")\nEBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS = env_int(\"ITEM_SUGGESTIONS_AI_TIMEOUT_SECONDS\", 30)\nITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL\n    and ITEM_SUGGESTIONS_AI_MODEL\n    and ITEM_SUGGESTIONS_AI_API_KEY\n)\nEBAY_API_BASE_URL = os.getenv(\"EBAY_API_BASE_URL\", \"https://api.ebay.com\")\nEBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")\nEBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_CLIENT_SECRET\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "ITEM_SUGGESTIONS_AI_ENABLED",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "ITEM_SUGGESTIONS_AI_ENABLED = bool(\n    ITEM_SUGGESTIONS_AI_BASE_URL\n    and ITEM_SUGGESTIONS_AI_MODEL\n    and ITEM_SUGGESTIONS_AI_API_KEY\n)\nEBAY_API_BASE_URL = os.getenv(\"EBAY_API_BASE_URL\", \"https://api.ebay.com\")\nEBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")\nEBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_CLIENT_SECRET\",\n    \"\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_API_BASE_URL",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_API_BASE_URL = os.getenv(\"EBAY_API_BASE_URL\", \"https://api.ebay.com\")\nEBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")\nEBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_CLIENT_SECRET\",\n    \"\",\n)\nEBAY_PRICE_ESTIMATION_SOURCE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SOURCE\",\n    \"active_listings\",\n).strip().lower()",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_CLIENT_ID",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_CLIENT_ID = os.getenv(\"EBAY_PRICE_ESTIMATION_CLIENT_ID\", \"\")\nEBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_CLIENT_SECRET\",\n    \"\",\n)\nEBAY_PRICE_ESTIMATION_SOURCE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SOURCE\",\n    \"active_listings\",\n).strip().lower()\nEBAY_PRICE_ESTIMATION_SCOPE = os.getenv(",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_CLIENT_SECRET",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_CLIENT_SECRET = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_CLIENT_SECRET\",\n    \"\",\n)\nEBAY_PRICE_ESTIMATION_SOURCE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SOURCE\",\n    \"active_listings\",\n).strip().lower()\nEBAY_PRICE_ESTIMATION_SCOPE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SCOPE\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_SOURCE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_SOURCE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SOURCE\",\n    \"active_listings\",\n).strip().lower()\nEBAY_PRICE_ESTIMATION_SCOPE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SCOPE\",\n    (\n        \"https://api.ebay.com/oauth/api_scope/buy.marketplace.insights\"\n        if EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\"\n        else \"https://api.ebay.com/oauth/api_scope\"",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_SCOPE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_SCOPE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_SCOPE\",\n    (\n        \"https://api.ebay.com/oauth/api_scope/buy.marketplace.insights\"\n        if EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\"\n        else \"https://api.ebay.com/oauth/api_scope\"\n    ),\n)\nEBAY_PRICE_ESTIMATION_MARKETPLACE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_MARKETPLACE\",",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_MARKETPLACE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_MARKETPLACE = os.getenv(\n    \"EBAY_PRICE_ESTIMATION_MARKETPLACE\",\n    \"EBAY_US\",\n)\nEBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS = env_int(\n    \"EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS\",\n    7,\n)\nEBAY_PRICE_ESTIMATION_SAMPLE_SIZE = env_int(\"EBAY_PRICE_ESTIMATION_SAMPLE_SIZE\", 30)\nEBAY_PRICE_ESTIMATION_ENABLED = bool(",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS = env_int(\n    \"EBAY_PRICE_ESTIMATION_TIMEOUT_SECONDS\",\n    7,\n)\nEBAY_PRICE_ESTIMATION_SAMPLE_SIZE = env_int(\"EBAY_PRICE_ESTIMATION_SAMPLE_SIZE\", 30)\nEBAY_PRICE_ESTIMATION_ENABLED = bool(\n    EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET\n)\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_SAMPLE_SIZE",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_SAMPLE_SIZE = env_int(\"EBAY_PRICE_ESTIMATION_SAMPLE_SIZE\", 30)\nEBAY_PRICE_ESTIMATION_ENABLED = bool(\n    EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET\n)\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "EBAY_PRICE_ESTIMATION_ENABLED",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "EBAY_PRICE_ESTIMATION_ENABLED = bool(\n    EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET\n)\n# Default primary key field type\n# https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field\nDEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_AUTO_FIELD",
+        "kind": 5,
+        "importPath": "apps.backend.config.settings",
+        "description": "apps.backend.config.settings",
+        "peekOfCode": "DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'",
+        "detail": "apps.backend.config.settings",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "apps.backend.config.urls",
+        "description": "apps.backend.config.urls",
+        "peekOfCode": "urlpatterns = [\n    path('admin/', admin.site.urls),\n    path(\"api/\", include(\"core.urls\")),\n] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)",
+        "detail": "apps.backend.config.urls",
+        "documentation": {}
+    },
+    {
+        "label": "application",
+        "kind": 5,
+        "importPath": "apps.backend.config.wsgi",
+        "description": "apps.backend.config.wsgi",
+        "peekOfCode": "application = get_wsgi_application()",
+        "detail": "apps.backend.config.wsgi",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "apps.backend.core.migrations.0001_initial",
+        "description": "apps.backend.core.migrations.0001_initial",
+        "peekOfCode": "class Migration(migrations.Migration):\n    initial = True\n    dependencies = [\n    ]\n    operations = [\n        migrations.CreateModel(\n            name='Item',\n            fields=[\n                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),\n                ('name', models.CharField(max_length=255)),",
+        "detail": "apps.backend.core.migrations.0001_initial",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "apps.backend.core.migrations.0002_alter_item_category_alter_item_condition_and_more",
+        "description": "apps.backend.core.migrations.0002_alter_item_category_alter_item_condition_and_more",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('core', '0001_initial'),\n    ]\n    operations = [\n        migrations.AlterField(\n            model_name='item',\n            name='category',\n            field=models.CharField(blank=True, max_length=255),\n        ),",
+        "detail": "apps.backend.core.migrations.0002_alter_item_category_alter_item_condition_and_more",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "apps.backend.core.migrations.0003_item_brand_item_color",
+        "description": "apps.backend.core.migrations.0003_item_brand_item_color",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('core', '0002_alter_item_category_alter_item_condition_and_more'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='item',\n            name='brand',\n            field=models.CharField(blank=True, max_length=255),\n        ),",
+        "detail": "apps.backend.core.migrations.0003_item_brand_item_color",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "apps.backend.core.migrations.0004_item_size",
+        "description": "apps.backend.core.migrations.0004_item_size",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('core', '0003_item_brand_item_color'),\n    ]\n    operations = [\n        migrations.AddField(\n            model_name='item',\n            name='size',\n            field=models.CharField(blank=True, max_length=255),\n        ),",
+        "detail": "apps.backend.core.migrations.0004_item_size",
+        "documentation": {}
+    },
+    {
+        "label": "Migration",
+        "kind": 6,
+        "importPath": "apps.backend.core.migrations.0005_remove_item_name",
+        "description": "apps.backend.core.migrations.0005_remove_item_name",
+        "peekOfCode": "class Migration(migrations.Migration):\n    dependencies = [\n        ('core', '0004_item_size'),\n    ]\n    operations = [\n        migrations.RemoveField(\n            model_name='item',\n            name='name',\n        ),\n    ]",
+        "detail": "apps.backend.core.migrations.0005_remove_item_name",
+        "documentation": {}
+    },
+    {
+        "label": "ItemSuggestionError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "class ItemSuggestionError(Exception):\n    \"\"\"Raised when the AI suggestion request fails.\"\"\"\nclass ItemSuggestionUnavailableError(ItemSuggestionError):\n    \"\"\"Raised when the AI suggestion feature is not configured.\"\"\"\ndef normalize_text_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef normalize_condition_value(value: Any) -> str:\n    if not isinstance(value, str):",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "ItemSuggestionUnavailableError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "class ItemSuggestionUnavailableError(ItemSuggestionError):\n    \"\"\"Raised when the AI suggestion feature is not configured.\"\"\"\ndef normalize_text_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef normalize_condition_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    normalized = value.strip().lower()",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "normalize_text_value",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def normalize_text_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef normalize_condition_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    normalized = value.strip().lower()\n    condition_map = {\n        \"\": \"\",",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "normalize_condition_value",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def normalize_condition_value(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    normalized = value.strip().lower()\n    condition_map = {\n        \"\": \"\",\n        \"new\": Item.Condition.NEW,\n        \"like new\": Item.Condition.NEW,\n        \"excellent\": Item.Condition.GOOD,\n        \"very good\": Item.Condition.GOOD,",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "extract_json_object",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def extract_json_object(raw_content: str) -> dict[str, Any]:\n    stripped_content = raw_content.strip()\n    if stripped_content.startswith(\"{\") and stripped_content.endswith(\"}\"):\n        return json.loads(stripped_content)\n    object_start = stripped_content.find(\"{\")\n    object_end = stripped_content.rfind(\"}\")\n    if object_start == -1 or object_end == -1 or object_start >= object_end:\n        raise ItemSuggestionError(\"The AI response did not contain a JSON object.\")\n    return json.loads(stripped_content[object_start : object_end + 1])\ndef extract_message_content(payload: dict[str, Any]) -> str:",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "extract_message_content",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def extract_message_content(payload: dict[str, Any]) -> str:\n    try:\n        content = payload[\"choices\"][0][\"message\"][\"content\"]\n    except (KeyError, IndexError, TypeError) as exc:\n        raise ItemSuggestionError(\"The AI response payload was missing the message content.\") from exc\n    if isinstance(content, str):\n        return content\n    if isinstance(content, list):\n        text_parts = [\n            part.get(\"text\", \"\")",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "build_suggestion_payload",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def build_suggestion_payload(photo) -> dict[str, Any]:\n    photo_bytes = photo.read()\n    photo.seek(0)\n    encoded_photo = base64.b64encode(photo_bytes).decode(\"utf-8\")\n    photo_mime_type = getattr(photo, \"content_type\", None) or \"image/jpeg\"\n    return {\n        \"model\": settings.ITEM_SUGGESTIONS_AI_MODEL,\n        \"response_format\": {\"type\": \"json_object\"},\n        \"temperature\": 0.2,\n        \"messages\": [",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "suggest_item_details",
+        "kind": 2,
+        "importPath": "apps.backend.core.ai",
+        "description": "apps.backend.core.ai",
+        "peekOfCode": "def suggest_item_details(photo) -> dict[str, str]:\n    if not settings.ITEM_SUGGESTIONS_AI_ENABLED:\n        raise ItemSuggestionUnavailableError(\n            \"AI suggestions are not configured on the backend. Set \"\n            \"ITEM_SUGGESTIONS_AI_API_KEY and ITEM_SUGGESTIONS_AI_MODEL to enable them.\"\n        )\n    request_body = json.dumps(build_suggestion_payload(photo)).encode(\"utf-8\")\n    suggestion_request = request.Request(\n        url=f\"{settings.ITEM_SUGGESTIONS_AI_BASE_URL.rstrip('/')}/chat/completions\",\n        data=request_body,",
+        "detail": "apps.backend.core.ai",
+        "documentation": {}
+    },
+    {
+        "label": "CoreConfig",
+        "kind": 6,
+        "importPath": "apps.backend.core.apps",
+        "description": "apps.backend.core.apps",
+        "peekOfCode": "class CoreConfig(AppConfig):\n    default_auto_field = 'django.db.models.BigAutoField'\n    name = 'core'",
+        "detail": "apps.backend.core.apps",
+        "documentation": {}
+    },
+    {
+        "label": "ApiTokenUser",
+        "kind": 6,
+        "importPath": "apps.backend.core.authentication",
+        "description": "apps.backend.core.authentication",
+        "peekOfCode": "class ApiTokenUser:\n    is_authenticated: bool = True\n    is_anonymous: bool = False\n    username: str = \"api-token\"\nclass ApiTokenAuthentication(authentication.BaseAuthentication):\n    keyword = \"Bearer\"\n    def authenticate(self, request):\n        configured_token = settings.API_AUTH_TOKEN\n        if not configured_token:\n            raise exceptions.AuthenticationFailed(",
+        "detail": "apps.backend.core.authentication",
+        "documentation": {}
+    },
+    {
+        "label": "ApiTokenAuthentication",
+        "kind": 6,
+        "importPath": "apps.backend.core.authentication",
+        "description": "apps.backend.core.authentication",
+        "peekOfCode": "class ApiTokenAuthentication(authentication.BaseAuthentication):\n    keyword = \"Bearer\"\n    def authenticate(self, request):\n        configured_token = settings.API_AUTH_TOKEN\n        if not configured_token:\n            raise exceptions.AuthenticationFailed(\n                \"API authentication is not configured on the backend. \"\n                \"Set DJANGO_API_TOKEN to enable authenticated access.\"\n            )\n        provided_token = self.get_provided_token(request)",
+        "detail": "apps.backend.core.authentication",
+        "documentation": {}
+    },
+    {
+        "label": "EbayPriceEstimateError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "class EbayPriceEstimateError(Exception):\n    \"\"\"Raised when the eBay estimation request fails.\"\"\"\nclass EbayPriceEstimateUnavailableError(EbayPriceEstimateError):\n    \"\"\"Raised when the eBay estimation feature is not configured.\"\"\"\nclass EbayPriceEstimateInputError(EbayPriceEstimateError):\n    \"\"\"Raised when the incoming estimate request is incomplete.\"\"\"\nclass EbayPriceEstimateRateLimitError(EbayPriceEstimateError):\n    \"\"\"Raised when eBay rejects the request because of rate limits.\"\"\"\ndef normalize_estimate_text(value: Any) -> str:\n    if not isinstance(value, str):",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "EbayPriceEstimateUnavailableError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "class EbayPriceEstimateUnavailableError(EbayPriceEstimateError):\n    \"\"\"Raised when the eBay estimation feature is not configured.\"\"\"\nclass EbayPriceEstimateInputError(EbayPriceEstimateError):\n    \"\"\"Raised when the incoming estimate request is incomplete.\"\"\"\nclass EbayPriceEstimateRateLimitError(EbayPriceEstimateError):\n    \"\"\"Raised when eBay rejects the request because of rate limits.\"\"\"\ndef normalize_estimate_text(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "EbayPriceEstimateInputError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "class EbayPriceEstimateInputError(EbayPriceEstimateError):\n    \"\"\"Raised when the incoming estimate request is incomplete.\"\"\"\nclass EbayPriceEstimateRateLimitError(EbayPriceEstimateError):\n    \"\"\"Raised when eBay rejects the request because of rate limits.\"\"\"\ndef normalize_estimate_text(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef get_price_source_configuration() -> tuple[str, str, str]:\n    if settings.EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\":",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "EbayPriceEstimateRateLimitError",
+        "kind": 6,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "class EbayPriceEstimateRateLimitError(EbayPriceEstimateError):\n    \"\"\"Raised when eBay rejects the request because of rate limits.\"\"\"\ndef normalize_estimate_text(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef get_price_source_configuration() -> tuple[str, str, str]:\n    if settings.EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\":\n        return (\n            \"sold_items\",",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "normalize_estimate_text",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def normalize_estimate_text(value: Any) -> str:\n    if not isinstance(value, str):\n        return \"\"\n    return value.strip()[:255]\ndef get_price_source_configuration() -> tuple[str, str, str]:\n    if settings.EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\":\n        return (\n            \"sold_items\",\n            \"Recent eBay sold prices\",\n            \"/buy/marketplace_insights/v1_beta/item_summary/search\",",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "get_price_source_configuration",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def get_price_source_configuration() -> tuple[str, str, str]:\n    if settings.EBAY_PRICE_ESTIMATION_SOURCE == \"sold_items\":\n        return (\n            \"sold_items\",\n            \"Recent eBay sold prices\",\n            \"/buy/marketplace_insights/v1_beta/item_summary/search\",\n        )\n    return (\n        \"active_listings\",\n        \"Current eBay asking prices\",",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "get_condition_filter_ids",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def get_condition_filter_ids(condition: str) -> list[str]:\n    condition_map = {\n        Item.Condition.NEW: [\"1000\", \"1500\", \"2000\"],\n        Item.Condition.GOOD: [\"3000\", \"4000\", \"5000\"],\n        Item.Condition.FAIR: [\"5000\", \"6000\"],\n        Item.Condition.POOR: [\"6000\", \"7000\"],\n    }\n    return condition_map.get(condition, [])\ndef build_query_attempts(item_details: dict[str, Any]) -> list[str]:\n    brand = normalize_estimate_text(item_details.get(\"brand\"))",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "build_query_attempts",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def build_query_attempts(item_details: dict[str, Any]) -> list[str]:\n    brand = normalize_estimate_text(item_details.get(\"brand\"))\n    category = normalize_estimate_text(item_details.get(\"category\"))\n    size = normalize_estimate_text(item_details.get(\"size\"))\n    color = normalize_estimate_text(item_details.get(\"color\"))\n    if not brand and not category:\n        raise EbayPriceEstimateInputError(\n            \"Add at least a brand or category before requesting a price estimate.\"\n        )\n    candidates = [",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "format_query_for_display",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def format_query_for_display(query: str) -> str:\n    return query.replace(\",\", \", \")\ndef build_filter_value(condition: str) -> tuple[str, bool]:\n    filter_parts = [\"buyingOptions:{FIXED_PRICE}\"]\n    condition_ids = get_condition_filter_ids(condition)\n    if condition_ids:\n        filter_parts.append(f\"conditionIds:{{{'|'.join(condition_ids)}}}\")\n    return \",\".join(filter_parts), bool(condition_ids)\ndef extract_error_message(raw_payload: str, fallback: str) -> str:\n    try:",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "build_filter_value",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def build_filter_value(condition: str) -> tuple[str, bool]:\n    filter_parts = [\"buyingOptions:{FIXED_PRICE}\"]\n    condition_ids = get_condition_filter_ids(condition)\n    if condition_ids:\n        filter_parts.append(f\"conditionIds:{{{'|'.join(condition_ids)}}}\")\n    return \",\".join(filter_parts), bool(condition_ids)\ndef extract_error_message(raw_payload: str, fallback: str) -> str:\n    try:\n        payload = json.loads(raw_payload)\n    except json.JSONDecodeError:",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "extract_error_message",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def extract_error_message(raw_payload: str, fallback: str) -> str:\n    try:\n        payload = json.loads(raw_payload)\n    except json.JSONDecodeError:\n        return raw_payload.strip() or fallback\n    if isinstance(payload, dict):\n        message = payload.get(\"message\")\n        if isinstance(message, str) and message.strip():\n            return message.strip()\n        errors = payload.get(\"errors\")",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "get_access_token_cache_key",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def get_access_token_cache_key() -> str:\n    cache_material = \"|\".join(\n        [\n            settings.EBAY_API_BASE_URL,\n            settings.EBAY_PRICE_ESTIMATION_CLIENT_ID,\n            settings.EBAY_PRICE_ESTIMATION_SCOPE,\n        ]\n    )\n    return \"ebay-price-estimation-token:\" + hashlib.sha256(\n        cache_material.encode(\"utf-8\")",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_ebay_access_token",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def fetch_ebay_access_token() -> str:\n    if not settings.EBAY_PRICE_ESTIMATION_ENABLED:\n        raise EbayPriceEstimateUnavailableError(\n            \"eBay price estimation is not configured on the backend. Set \"\n            \"EBAY_PRICE_ESTIMATION_CLIENT_ID and EBAY_PRICE_ESTIMATION_CLIENT_SECRET to enable it.\"\n        )\n    cache_key = get_access_token_cache_key()\n    cached_token = cache.get(cache_key)\n    if isinstance(cached_token, str) and cached_token:\n        return cached_token",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "fetch_search_payload",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def fetch_search_payload(query: str, filter_value: str) -> dict[str, Any]:\n    access_token = fetch_ebay_access_token()\n    _, _, endpoint_path = get_price_source_configuration()\n    query_parameters = {\n        \"q\": query,\n        \"limit\": str(settings.EBAY_PRICE_ESTIMATION_SAMPLE_SIZE),\n    }\n    if filter_value:\n        query_parameters[\"filter\"] = filter_value\n    search_request = request.Request(",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "extract_price_samples",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def extract_price_samples(search_payload: dict[str, Any]) -> tuple[list[Decimal], str]:\n    raw_items = search_payload.get(\"itemSummaries\")\n    if not isinstance(raw_items, list):\n        return [], \"\"\n    price_samples: list[Decimal] = []\n    currency = \"\"\n    for raw_item in raw_items:\n        if not isinstance(raw_item, dict):\n            continue\n        price = raw_item.get(\"price\")",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "quantize_money",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def quantize_money(value: Decimal) -> str:\n    return format(value.quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP), \"f\")\ndef calculate_price_range(price_samples: list[Decimal]) -> tuple[str, str]:\n    sorted_prices = sorted(price_samples)\n    if len(sorted_prices) <= 2:\n        return quantize_money(sorted_prices[0]), quantize_money(sorted_prices[-1])\n    low_index = int((len(sorted_prices) - 1) * Decimal(\"0.10\"))\n    high_index = int((len(sorted_prices) - 1) * Decimal(\"0.90\"))\n    return (\n        quantize_money(sorted_prices[low_index]),",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "calculate_price_range",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def calculate_price_range(price_samples: list[Decimal]) -> tuple[str, str]:\n    sorted_prices = sorted(price_samples)\n    if len(sorted_prices) <= 2:\n        return quantize_money(sorted_prices[0]), quantize_money(sorted_prices[-1])\n    low_index = int((len(sorted_prices) - 1) * Decimal(\"0.10\"))\n    high_index = int((len(sorted_prices) - 1) * Decimal(\"0.90\"))\n    return (\n        quantize_money(sorted_prices[low_index]),\n        quantize_money(sorted_prices[high_index]),\n    )",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "estimate_item_price",
+        "kind": 2,
+        "importPath": "apps.backend.core.ebay",
+        "description": "apps.backend.core.ebay",
+        "peekOfCode": "def estimate_item_price(item_details: dict[str, Any]) -> dict[str, Any]:\n    query_attempts = build_query_attempts(item_details)\n    condition = normalize_estimate_text(item_details.get(\"condition\")).lower()\n    filter_value, condition_filter_applied = build_filter_value(condition)\n    price_source, price_source_label, _ = get_price_source_configuration()\n    formatted_attempts = [format_query_for_display(query) for query in query_attempts]\n    for query in query_attempts:\n        search_payload = fetch_search_payload(query, filter_value)\n        price_samples, currency = extract_price_samples(search_payload)\n        if not price_samples:",
+        "detail": "apps.backend.core.ebay",
+        "documentation": {}
+    },
+    {
+        "label": "Item",
+        "kind": 6,
+        "importPath": "apps.backend.core.models",
+        "description": "apps.backend.core.models",
+        "peekOfCode": "class Item(models.Model):\n    class Condition(models.TextChoices):\n        NEW = \"new\", \"New\"\n        GOOD = \"good\", \"Good\"\n        FAIR = \"fair\", \"Fair\"\n        POOR = \"poor\", \"Poor\"\n    brand = models.CharField(max_length=255, blank=True)\n    color = models.CharField(max_length=255, blank=True)\n    size = models.CharField(max_length=255, blank=True)\n    category = models.CharField(max_length=255, blank=True)",
+        "detail": "apps.backend.core.models",
+        "documentation": {}
+    },
+    {
+        "label": "ItemSerializer",
+        "kind": 6,
+        "importPath": "apps.backend.core.serializers",
+        "description": "apps.backend.core.serializers",
+        "peekOfCode": "class ItemSerializer(serializers.ModelSerializer):\n    user_item_id = serializers.IntegerField(source=\"id\", read_only=True)\n    class Meta:\n        model = Item\n        fields = [\n            \"id\",\n            \"user_item_id\",\n            \"brand\",\n            \"color\",\n            \"size\",",
+        "detail": "apps.backend.core.serializers",
+        "documentation": {}
+    },
+    {
+        "label": "ItemPriceEstimateRequestSerializer",
+        "kind": 6,
+        "importPath": "apps.backend.core.serializers",
+        "description": "apps.backend.core.serializers",
+        "peekOfCode": "class ItemPriceEstimateRequestSerializer(serializers.Serializer):\n    brand = serializers.CharField(max_length=255, allow_blank=True, required=False)\n    color = serializers.CharField(max_length=255, allow_blank=True, required=False)\n    size = serializers.CharField(max_length=255, allow_blank=True, required=False)\n    category = serializers.CharField(max_length=255, allow_blank=True, required=False)\n    condition = serializers.ChoiceField(\n        choices=[choice for choice, _label in Item.Condition.choices],\n        allow_blank=True,\n        required=False,\n    )",
+        "detail": "apps.backend.core.serializers",
+        "documentation": {}
+    },
+    {
+        "label": "HealthCheckViewTests",
+        "kind": 6,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "class HealthCheckViewTests(TestCase):\n    def test_health_check_returns_ok_payload(self):\n        response = self.client.get(\"/api/health/\")\n        self.assertEqual(response.status_code, 200)\n        self.assertJSONEqual(\n            response.content,\n            {\n                \"status\": \"ok\",\n                \"service\": \"sell-me-backend\",\n            },",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "FakeHttpResponse",
+        "kind": 6,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "class FakeHttpResponse:\n    def __init__(self, payload):\n        self.payload = payload\n    def read(self):\n        return json.dumps(self.payload).encode(\"utf-8\")\n    def __enter__(self):\n        return self\n    def __exit__(self, exc_type, exc, tb):\n        return False\n@override_settings(",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "EbayPriceEstimateTests",
+        "kind": 6,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "class EbayPriceEstimateTests(SimpleTestCase):\n    def setUp(self):\n        super().setUp()\n        cache.clear()\n    @patch(\"core.ebay.request.urlopen\")\n    def test_estimate_item_price_caches_the_ebay_access_token(self, urlopen_mock):\n        search_payload = {\n            \"itemSummaries\": [\n                {\"price\": {\"value\": \"100.00\", \"currency\": \"USD\"}},\n                {\"price\": {\"value\": \"110.00\", \"currency\": \"USD\"}},",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "ItemApiTests",
+        "kind": 6,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "class ItemApiTests(TestCase):\n    auth_headers = {\"HTTP_AUTHORIZATION\": \"Bearer test-api-token\"}\n    def assert_distinct_value_list(self, field_name, values, url, expected_values):\n        for index, value in enumerate(values):\n            Item.objects.create(\n                **{field_name: value},\n                photo=make_test_image(f\"{field_name}-{index}.jpg\"),\n            )\n        response = self.client.get(url, **self.auth_headers)\n        self.assertEqual(response.status_code, 200)",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "make_test_image",
+        "kind": 2,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "def make_test_image(name: str = \"item.jpg\") -> SimpleUploadedFile:\n    buffer = io.BytesIO()\n    image = Image.new(\"RGB\", (8, 8), color=\"navy\")\n    image.save(buffer, format=\"JPEG\")\n    buffer.seek(0)\n    return SimpleUploadedFile(name, buffer.read(), content_type=\"image/jpeg\")\nclass FakeHttpResponse:\n    def __init__(self, payload):\n        self.payload = payload\n    def read(self):",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "TEMP_MEDIA_ROOT",
+        "kind": 5,
+        "importPath": "apps.backend.core.tests",
+        "description": "apps.backend.core.tests",
+        "peekOfCode": "TEMP_MEDIA_ROOT = tempfile.mkdtemp()\ndef make_test_image(name: str = \"item.jpg\") -> SimpleUploadedFile:\n    buffer = io.BytesIO()\n    image = Image.new(\"RGB\", (8, 8), color=\"navy\")\n    image.save(buffer, format=\"JPEG\")\n    buffer.seek(0)\n    return SimpleUploadedFile(name, buffer.read(), content_type=\"image/jpeg\")\nclass FakeHttpResponse:\n    def __init__(self, payload):\n        self.payload = payload",
+        "detail": "apps.backend.core.tests",
+        "documentation": {}
+    },
+    {
+        "label": "urlpatterns",
+        "kind": 5,
+        "importPath": "apps.backend.core.urls",
+        "description": "apps.backend.core.urls",
+        "peekOfCode": "urlpatterns = [\n    path(\"health/\", HealthCheckView.as_view(), name=\"health-check\"),\n    path(\"items/\", ItemListCreateView.as_view(), name=\"item-list-create\"),\n    path(\"items/<int:pk>/\", ItemDestroyView.as_view(), name=\"item-destroy\"),\n    path(\"items/estimate-price/\", ItemPriceEstimateView.as_view(), name=\"item-price-estimate\"),\n    path(\"items/suggest/\", ItemSuggestionView.as_view(), name=\"item-suggestion\"),\n    path(\"brands/\", BrandListView.as_view(), name=\"brand-list\"),\n    path(\"categories/\", CategoryListView.as_view(), name=\"category-list\"),\n    path(\"colors/\", ColorListView.as_view(), name=\"color-list\"),\n    path(\"sizes/\", SizeListView.as_view(), name=\"size-list\"),",
+        "detail": "apps.backend.core.urls",
+        "documentation": {}
+    },
+    {
+        "label": "HealthCheckView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class HealthCheckView(APIView):\n    authentication_classes = []\n    permission_classes = []\n    def get(self, request):\n        return Response(\n            {\n                \"status\": \"ok\",\n                \"service\": \"sell-me-backend\",\n            }\n        )",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "ItemListCreateView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class ItemListCreateView(generics.ListCreateAPIView):\n    parser_classes = [parsers.MultiPartParser, parsers.FormParser]\n    queryset = Item.objects.all()\n    serializer_class = ItemSerializer\nclass ItemDestroyView(generics.DestroyAPIView):\n    queryset = Item.objects.all()\n    serializer_class = ItemSerializer\nclass ItemSuggestionView(APIView):\n    parser_classes = [parsers.MultiPartParser, parsers.FormParser]\n    def post(self, request):",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "ItemDestroyView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class ItemDestroyView(generics.DestroyAPIView):\n    queryset = Item.objects.all()\n    serializer_class = ItemSerializer\nclass ItemSuggestionView(APIView):\n    parser_classes = [parsers.MultiPartParser, parsers.FormParser]\n    def post(self, request):\n        photo = request.FILES.get(\"photo\")\n        if photo is None:\n            return Response({\"photo\": [\"This field is required.\"]}, status=400)\n        try:",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "ItemSuggestionView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class ItemSuggestionView(APIView):\n    parser_classes = [parsers.MultiPartParser, parsers.FormParser]\n    def post(self, request):\n        photo = request.FILES.get(\"photo\")\n        if photo is None:\n            return Response({\"photo\": [\"This field is required.\"]}, status=400)\n        try:\n            suggestions = suggest_item_details(photo)\n        except ItemSuggestionUnavailableError as exc:\n            return Response({\"detail\": str(exc)}, status=503)",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "ItemPriceEstimateView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class ItemPriceEstimateView(APIView):\n    def post(self, request):\n        serializer = ItemPriceEstimateRequestSerializer(data=request.data)\n        serializer.is_valid(raise_exception=True)\n        try:\n            estimate = estimate_item_price(serializer.validated_data)\n        except EbayPriceEstimateUnavailableError as exc:\n            return Response({\"detail\": str(exc)}, status=503)\n        except EbayPriceEstimateInputError as exc:\n            return Response({\"detail\": str(exc)}, status=400)",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "DistinctItemFieldListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class DistinctItemFieldListView(APIView):\n    field_name = \"\"\n    def get(self, request):\n        return Response(get_distinct_item_values(self.field_name))\nclass CategoryListView(DistinctItemFieldListView):\n    field_name = \"category\"\nclass BrandListView(DistinctItemFieldListView):\n    field_name = \"brand\"\nclass ColorListView(DistinctItemFieldListView):\n    field_name = \"color\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "CategoryListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class CategoryListView(DistinctItemFieldListView):\n    field_name = \"category\"\nclass BrandListView(DistinctItemFieldListView):\n    field_name = \"brand\"\nclass ColorListView(DistinctItemFieldListView):\n    field_name = \"color\"\nclass SizeListView(DistinctItemFieldListView):\n    field_name = \"size\"\nclass StorageLocationListView(DistinctItemFieldListView):\n    field_name = \"storage_location\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "BrandListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class BrandListView(DistinctItemFieldListView):\n    field_name = \"brand\"\nclass ColorListView(DistinctItemFieldListView):\n    field_name = \"color\"\nclass SizeListView(DistinctItemFieldListView):\n    field_name = \"size\"\nclass StorageLocationListView(DistinctItemFieldListView):\n    field_name = \"storage_location\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "ColorListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class ColorListView(DistinctItemFieldListView):\n    field_name = \"color\"\nclass SizeListView(DistinctItemFieldListView):\n    field_name = \"size\"\nclass StorageLocationListView(DistinctItemFieldListView):\n    field_name = \"storage_location\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "SizeListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class SizeListView(DistinctItemFieldListView):\n    field_name = \"size\"\nclass StorageLocationListView(DistinctItemFieldListView):\n    field_name = \"storage_location\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "StorageLocationListView",
+        "kind": 6,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "class StorageLocationListView(DistinctItemFieldListView):\n    field_name = \"storage_location\"",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "get_distinct_item_values",
+        "kind": 2,
+        "importPath": "apps.backend.core.views",
+        "description": "apps.backend.core.views",
+        "peekOfCode": "def get_distinct_item_values(field_name):\n    field_name_lower = f\"{field_name}_lower\"\n    return list(\n        Item.objects.exclude(**{field_name: \"\"})\n        .annotate(**{field_name_lower: Lower(field_name)})\n        .order_by(field_name_lower, field_name)\n        .values_list(field_name, flat=True)\n        .distinct()\n    )\nclass HealthCheckView(APIView):",
+        "detail": "apps.backend.core.views",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "apps.backend.manage",
+        "description": "apps.backend.manage",
+        "peekOfCode": "def main():\n    \"\"\"Run administrative tasks.\"\"\"\n    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')\n    try:\n        from django.core.management import execute_from_command_line\n    except ImportError as exc:\n        raise ImportError(\n            \"Couldn't import Django. Are you sure it's installed and \"\n            \"available on your PYTHONPATH environment variable? Did you \"\n            \"forget to activate a virtual environment?\"",
+        "detail": "apps.backend.manage",
+        "documentation": {}
+    }
+]
