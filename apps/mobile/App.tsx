@@ -1314,7 +1314,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f8fafc',
   },
   startupOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: '#111827',
     justifyContent: 'center',
     padding: 20,

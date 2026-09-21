@@ -18,7 +18,8 @@
           "cameraPermission": "Allow sell-me to take photos of your items.",
           "photosPermission": "Allow sell-me to select item photos from your library."
         }
-      ]
+      ],
+      "expo-status-bar"
     ],
     "userInterfaceStyle": "light",
     "ios": {
