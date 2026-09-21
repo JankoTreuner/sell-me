@@ -44,7 +44,9 @@ function getDevelopmentApiUrl() {
     }
   }
 
-  return Platform.OS === 'android' ? 'http://10.0.2.2:8000/api' : 'http://127.0.0.1:8000/api';
+  // No local/LAN Metro host detected (e.g. running through a tunnel) - fall
+  // back to the deployed backend instead of an unreachable loopback address.
+  return 'https://sell-me.codeschlacht.de/api';
 }
 
 const defaultApiUrl = __DEV__ ? getDevelopmentApiUrl() : 'https://sell-me.codeschlacht.de/api';
